@@ -12,4 +12,6 @@ export type RoomDoc = {
   /** Mirrors players[].uid for Firestore rules. */
   playerUids: string[];
   game: GameState | null;
+  /** Set when a match ends early (e.g. a player left). */
+  endReason?: string | null;
 };

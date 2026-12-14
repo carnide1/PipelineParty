@@ -51,6 +51,9 @@ export function EndClient({
             "No winner this round."
           )}
         </p>
+        {room.endReason ? (
+          <p className="text-sm opacity-70">{room.endReason}</p>
+        ) : null}
       </div>
 
       <section className="rounded-2xl border border-black/10 bg-white/85 p-4">

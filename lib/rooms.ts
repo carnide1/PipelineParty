@@ -74,6 +74,7 @@ export async function createRoom(args: {
       settings: { ...DEFAULT_SETTINGS },
       players: [host],
       game: null,
+      endReason: null,
     });
 
     try {
@@ -168,6 +169,8 @@ export async function leaveRoom(args: {
     if (!snap.exists()) return;
 
     const room = snap.data() as RoomDoc;
+    const leaversName =
+      room.players.find((p) => p.uid === args.uid)?.name ?? "A player";
     const players = room.players.filter((p) => p.uid !== args.uid);
 
     if (players.length === 0) {
@@ -180,10 +183,33 @@ export async function leaveRoom(args: {
       hostUid = players[0].uid;
     }
 
+    // Leaving mid-match ends the game for everyone still in the room.
+    if (room.status === "playing") {
+      const living = players.filter((p) => !p.eliminated);
+      const winnerUid = living.length === 1 ? living[0].uid : null;
+      const next = withPlayerUids({
+        ...room,
+        hostUid,
+        status: "ended",
+        players,
+        game: room.game
+          ? {
+              ...room.game,
+              winnerUid,
+            }
+          : null,
+        endReason: `${leaversName} left the room`,
+        updatedAt: Date.now(),
+      });
+      tx.set(ref, next);
+      return;
+    }
+
     const next = withPlayerUids({
       ...room,
       hostUid,
       players,
+      endReason: null,
       updatedAt: Date.now(),
     });
     tx.set(ref, next);
@@ -276,6 +302,7 @@ export async function rematchRoom(args: {
       status: reset.status,
       players: reset.players,
       game: null,
+      endReason: null,
       updatedAt: Date.now(),
     });
     tx.set(ref, next);
