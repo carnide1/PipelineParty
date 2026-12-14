@@ -1,0 +1,306 @@
+{
+  "id": "course-ece552-easy-v1",
+  "title": "ECE552 Easy Warm-up",
+  "questions": [
+    {
+      "id": "easy001",
+      "prompt": "Name a stage of the classic 5-stage pipeline.",
+      "answers": ["fetch", "instruction fetch", "if", "decode", "instruction decode", "id", "execute", "ex", "memory", "mem", "writeback", "write back", "wb"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy002",
+      "prompt": "Name a type of pipeline hazard.",
+      "answers": ["data", "data hazard", "control", "control hazard", "structural", "structural hazard", "branch hazard"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy003",
+      "prompt": "Name something a CPU does with an instruction.",
+      "answers": ["fetch", "decode", "execute", "run", "retire", "issue", "dispatch", "write back", "writeback", "memory access", "commit"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy004",
+      "prompt": "Name a common way to handle a data hazard.",
+      "answers": ["forwarding", "bypassing", "stall", "stalling", "nop", "bubble", "interlock", "wait"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy005",
+      "prompt": "Name a piece of a simple CPU datapath.",
+      "answers": ["alu", "register file", "pc", "program counter", "mux", "multiplexer", "adder", "memory", "cache", "control unit", "decoder"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy006",
+      "prompt": "Name a reason a pipeline might stall.",
+      "answers": ["data hazard", "cache miss", "load use", "load-use", "structural hazard", "miss", "dependency", "wait for memory", "branch", "hazard"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy007",
+      "prompt": "Name a unit of computer storage or size.",
+      "answers": ["bit", "byte", "nibble", "word", "kilobyte", "kb", "megabyte", "mb", "gigabyte", "gb", "terabyte", "tb", "cache line", "page", "block"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy008",
+      "prompt": "Name a level of the memory hierarchy.",
+      "answers": ["registers", "register", "l1", "l1 cache", "l2", "l2 cache", "l3", "l3 cache", "cache", "main memory", "ram", "dram", "disk", "ssd", "hdd", "tlb"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy009",
+      "prompt": "Name something that can happen on a cache lookup.",
+      "answers": ["hit", "miss", "cache hit", "cache miss", "conflict miss", "capacity miss", "compulsory miss", "cold miss", "write hit", "write miss"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy010",
+      "prompt": "Name a kind of cache miss.",
+      "answers": ["compulsory", "cold", "cold miss", "capacity", "capacity miss", "conflict", "conflict miss", "coherence miss", "true sharing", "false sharing"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy011",
+      "prompt": "Name a common cache organization or mapping style.",
+      "answers": ["direct mapped", "direct-mapped", "set associative", "fully associative", "2-way", "4-way", "8-way", "n-way", "associative"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy012",
+      "prompt": "Name a field you find in a cache address breakdown.",
+      "answers": ["tag", "index", "set index", "offset", "block offset", "byte offset", "line offset", "set", "valid bit", "dirty bit"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy013",
+      "prompt": "Name a cache write policy.",
+      "answers": ["write through", "write-through", "writethrough", "write back", "write-back", "writeback", "write allocate", "write-allocate", "no write allocate", "write around"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy014",
+      "prompt": "Name a replacement policy used in caches.",
+      "answers": ["lru", "least recently used", "fifo", "random", "mru", "lfu", "pseudo lru", "plru", "nru", "clock"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy015",
+      "prompt": "Name a locality principle programs often show.",
+      "answers": ["temporal", "temporal locality", "spatial", "spatial locality", "sequential locality"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy016",
+      "prompt": "Name a performance metric for processors.",
+      "answers": ["cpi", "ipc", "mips", "flops", "latency", "throughput", "clock rate", "frequency", "execution time", "speedup", "bandwidth"],
+      "module": "performance-basics"
+    },
+    {
+      "id": "easy017",
+      "prompt": "Name something that makes a program run faster on the same CPU.",
+      "answers": ["better algorithm", "caching", "cache", "less branches", "compiler optimization", "parallelism", "pipelining", "fewer misses", "prefetching", "vectorization", "less memory traffic"],
+      "module": "performance-basics"
+    },
+    {
+      "id": "easy018",
+      "prompt": "Name a factor in the classic CPU performance equation.",
+      "answers": ["instruction count", "cpi", "cycles per instruction", "clock period", "cycle time", "clock frequency", "frequency", "clock rate"],
+      "module": "performance-basics"
+    },
+    {
+      "id": "easy019",
+      "prompt": "Name a reason speedup is limited when parallelizing.",
+      "answers": ["amdahl", "amdahl's law", "serial portion", "synchronization", "overhead", "communication", "load imbalance", "locks", "critical section"],
+      "module": "performance-basics"
+    },
+    {
+      "id": "easy020",
+      "prompt": "Name a common instruction type in a simple ISA.",
+      "answers": ["add", "sub", "load", "store", "branch", "jump", "mul", "div", "and", "or", "xor", "nop", "move", "compare", "shift"],
+      "module": "isa-basics"
+    },
+    {
+      "id": "easy021",
+      "prompt": "Name a place an operand can come from.",
+      "answers": ["register", "registers", "immediate", "memory", "cache", "stack", "pc", "constant"],
+      "module": "isa-basics"
+    },
+    {
+      "id": "easy022",
+      "prompt": "Name a branch-related idea beginners meet early.",
+      "answers": ["taken", "not taken", "branch prediction", "delay slot", "jump", "conditional branch", "unconditional branch", "mispredict", "branch target"],
+      "module": "isa-basics"
+    },
+    {
+      "id": "easy023",
+      "prompt": "Name a RISC-style idea or trait.",
+      "answers": ["simple instructions", "load store", "load/store", "fixed instruction length", "many registers", "pipelining friendly", "register-register", "few addressing modes"],
+      "module": "isa-basics"
+    },
+    {
+      "id": "easy024",
+      "prompt": "Name a number representation used in computers.",
+      "answers": ["binary", "two's complement", "twos complement", "unsigned", "signed", "floating point", "ieee 754", "hex", "hexadecimal", "bcd", "one's complement"],
+      "module": "basics"
+    },
+    {
+      "id": "easy025",
+      "prompt": "Name a boolean logic gate.",
+      "answers": ["and", "or", "not", "nand", "nor", "xor", "xnor", "mux", "inverter"],
+      "module": "basics"
+    },
+    {
+      "id": "easy026",
+      "prompt": "Name a common bus or interconnect idea in a computer.",
+      "answers": ["address bus", "data bus", "control bus", "system bus", "memory bus", "pcie", "interconnect", "crossbar", "ring", "mesh", "network on chip", "noc"],
+      "module": "basics"
+    },
+    {
+      "id": "easy027",
+      "prompt": "Name a type of memory technology.",
+      "answers": ["sram", "dram", "rom", "flash", "eeprom", "ssd", "hdd", "register", "cache", "vram", "nvram"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy028",
+      "prompt": "Name something associated with virtual memory.",
+      "answers": ["page", "page table", "tlb", "translation lookaside buffer", "virtual address", "physical address", "page fault", "swap", "frame", "pte"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy029",
+      "prompt": "Name a hazard acronym for register dependencies.",
+      "answers": ["raw", "war", "waw", "read after write", "write after read", "write after write"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy030",
+      "prompt": "Name a prediction a processor might make.",
+      "answers": ["branch prediction", "taken", "not taken", "value prediction", "prefetch", "hit prediction", "return address prediction"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy031",
+      "prompt": "Name a kind of parallelism computers exploit.",
+      "answers": ["ilp", "instruction level parallelism", "thread level", "thread-level parallelism", "tlp", "data parallelism", "simd", "multicore", "pipeline parallelism", "task parallelism"],
+      "module": "parallel-basics"
+    },
+    {
+      "id": "easy032",
+      "prompt": "Name a way multiple cores share or sync data.",
+      "answers": ["locks", "mutex", "semaphore", "barrier", "atomic", "shared memory", "message passing", "cache coherence", "critical section"],
+      "module": "parallel-basics"
+    },
+    {
+      "id": "easy033",
+      "prompt": "Name a multicore or multiprocessor concept.",
+      "answers": ["shared memory", "distributed memory", "smp", "numa", "coherence", "cache coherence", "interconnect", "core", "socket", "cluster"],
+      "module": "parallel-basics"
+    },
+    {
+      "id": "easy034",
+      "prompt": "Name a multithreading style.",
+      "answers": ["simt", "smt", "simultaneous multithreading", "hyperthreading", "fine grain", "fine-grained", "coarse grain", "coarse-grained", "temporal multithreading", "switch on event"],
+      "module": "parallel-basics"
+    },
+    {
+      "id": "easy035",
+      "prompt": "Name a classic computer architecture textbook topic area.",
+      "answers": ["pipelining", "caches", "virtual memory", "branch prediction", "ilp", "multiprocessors", "isa", "performance", "memory hierarchy", "coherence"],
+      "module": "general"
+    },
+    {
+      "id": "easy036",
+      "prompt": "Name something stored in a register file.",
+      "answers": ["registers", "operands", "data", "values", "integers", "addresses", "program counter", "pc", "return address", "temporaries"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy037",
+      "prompt": "Name a reason to use a cache.",
+      "answers": ["speed", "latency", "bandwidth", "locality", "faster memory access", "hide memory latency", "performance", "reduce dram traffic"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy038",
+      "prompt": "Name an ALU operation.",
+      "answers": ["add", "subtract", "sub", "and", "or", "xor", "shift", "compare", "multiply", "mul", "divide", "div", "not", "increment"],
+      "module": "basics"
+    },
+    {
+      "id": "easy039",
+      "prompt": "Name a clock-related term in digital design.",
+      "answers": ["clock", "clock cycle", "cycle", "period", "frequency", "edge", "rising edge", "falling edge", "setup time", "hold time", "clock skew", "ghz"],
+      "module": "basics"
+    },
+    {
+      "id": "easy040",
+      "prompt": "Name a storage element in digital hardware.",
+      "answers": ["flip flop", "flip-flop", "latch", "register", "sram cell", "memory cell", "ff", "dff"],
+      "module": "basics"
+    },
+    {
+      "id": "easy041",
+      "prompt": "Name a common CPU vendor or architecture family students hear about.",
+      "answers": ["intel", "amd", "arm", "risc-v", "riscv", "mips", "x86", "aarch64", "powerpc", "sparc"],
+      "module": "general"
+    },
+    {
+      "id": "easy042",
+      "prompt": "Name something that can flush or squash pipeline work.",
+      "answers": ["exception", "interrupt", "mispredict", "branch misprediction", "trap", "fault", "page fault", "reset"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy043",
+      "prompt": "Name a benefit of pipelining.",
+      "answers": ["throughput", "higher throughput", "better utilization", "overlap", "instruction overlap", "performance", "more ipc potential", "concurrency"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy044",
+      "prompt": "Name a cost or downside of pipelining.",
+      "answers": ["hazards", "complexity", "latency per instruction", "pipeline overhead", "forwarding logic", "stalls", "branch penalty", "power", "area"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy045",
+      "prompt": "Name a part of an address translation path.",
+      "answers": ["tlb", "page table", "virtual address", "physical address", "pte", "page offset", "vpn", "pfn", "asid"],
+      "module": "memory-basics"
+    },
+    {
+      "id": "easy046",
+      "prompt": "Name a floating-point related term.",
+      "answers": ["mantissa", "significand", "exponent", "sign bit", "ieee 754", "nan", "infinity", "denormal", "rounding", "single precision", "double precision", "fp"],
+      "module": "basics"
+    },
+    {
+      "id": "easy047",
+      "prompt": "Name a simple scheduling or ordering idea for instructions.",
+      "answers": ["in order", "in-order", "out of order", "out-of-order", "ooo", "scoreboarding", "tomásulo", "tomasulo", "issue", "retire", "commit"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy048",
+      "prompt": "Name something you might find in a branch predictor.",
+      "answers": ["bht", "branch history table", "btb", "branch target buffer", "2-bit counter", "saturating counter", "global history", "local history", "tournament", "ras", "return address stack"],
+      "module": "pipeline-basics"
+    },
+    {
+      "id": "easy049",
+      "prompt": "Name a coherence state from a basic MSI/MESI protocol.",
+      "answers": ["modified", "m", "shared", "s", "invalid", "i", "exclusive", "e", "owned", "o"],
+      "module": "parallel-basics"
+    },
+    {
+      "id": "easy050",
+      "prompt": "Name a warm-up study tip category for computer architecture.",
+      "answers": ["flashcards", "practice problems", "past exams", "diagrams", "pipeline diagrams", "timing diagrams", "worked examples", "lecture notes", "office hours", "group study"],
+      "module": "general"
+    }
+  ]
+}

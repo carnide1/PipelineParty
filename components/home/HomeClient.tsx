@@ -7,17 +7,18 @@ import { Button } from "@/components/ui/Button";
 import { TextInput } from "@/components/ui/TextInput";
 import { useAuth } from "@/contexts/AuthProvider";
 import { useDisplayName } from "@/hooks/useDisplayName";
-import { DEFAULT_PACK_ID, loadPack } from "@/lib/loadPack";
+import { DEFAULT_PACK_ID, listPacks } from "@/lib/loadPack";
 import { createRoom, joinRoom } from "@/lib/rooms";
 import { normalizeRoomCode } from "@/lib/roomCode";
 
-const defaultPackTitle = loadPack(DEFAULT_PACK_ID).title;
+const packs = listPacks();
 
 export function HomeClient() {
   const router = useRouter();
   const { uid } = useAuth();
   const { name, setName, valid } = useDisplayName();
   const [joinCode, setJoinCode] = useState("");
+  const [packId, setPackId] = useState(DEFAULT_PACK_ID);
   const [busy, setBusy] = useState<"create" | "join" | null>(null);
 
   async function onCreate() {
@@ -28,7 +29,11 @@ export function HomeClient() {
     }
     setBusy("create");
     try {
-      const room = await createRoom({ hostUid: uid, hostName: name });
+      const room = await createRoom({
+        hostUid: uid,
+        hostName: name,
+        packId,
+      });
       router.push(`/room/${room.code}`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not create room.");
@@ -72,9 +77,6 @@ export function HomeClient() {
           Pick a name, create a room, and share the code — or join one that is
           already open.
         </p>
-        <p className="text-sm opacity-60">
-          Current pack: <span className="font-medium">{defaultPackTitle}</span>
-        </p>
       </div>
 
       <TextInput
@@ -91,6 +93,20 @@ export function HomeClient() {
         <p className="text-sm opacity-70">
           Start a private lobby and share the 4-letter code.
         </p>
+        <label className="flex w-full flex-col gap-1.5 text-sm">
+          <span className="font-medium opacity-80">Question pack</span>
+          <select
+            className="rounded-xl border border-black/10 bg-white px-3 py-2.5 outline-none ring-[var(--pp-accent)] focus:ring-2"
+            value={packId}
+            onChange={(e) => setPackId(e.target.value)}
+          >
+            {packs.map((pack) => (
+              <option key={pack.id} value={pack.id}>
+                {pack.title}
+              </option>
+            ))}
+          </select>
+        </label>
         <Button
           type="button"
           onClick={onCreate}
