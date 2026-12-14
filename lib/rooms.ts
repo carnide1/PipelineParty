@@ -310,6 +310,37 @@ export async function rematchRoom(args: {
   });
 }
 
+export async function updateRoomDraft(args: {
+  code: string;
+  uid: string;
+  draft: string;
+}): Promise<void> {
+  const code = normalizeRoomCode(args.code);
+  const ref = roomRef(code);
+  const draft = args.draft.slice(0, 120);
+
+  await runTransaction(getFirebaseDb(), async (tx) => {
+    const snap = await tx.get(ref);
+    if (!snap.exists()) return;
+
+    const room = snap.data() as RoomDoc;
+    if (room.status !== "playing" || !room.game) return;
+
+    const active = room.players.find((p) => p.seat === room.game!.activeSeat);
+    if (!active || active.uid !== args.uid) return;
+    if ((room.game.draftAnswer ?? "") === draft) return;
+
+    tx.set(ref, {
+      ...room,
+      game: {
+        ...room.game,
+        draftAnswer: draft,
+      },
+      updatedAt: Date.now(),
+    });
+  });
+}
+
 export type SubmitRoomAnswerResult = {
   room: RoomDoc;
   accepted: boolean;

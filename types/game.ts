@@ -36,6 +36,8 @@ export type GameState = {
   winnerUid: string | null;
   /** Question ids already fully completed this match. */
   askedQuestionIds: string[];
+  /** Live draft text the active player is typing (visible to the room). */
+  draftAnswer: string;
 };
 
 export const DEFAULT_SETTINGS: RoomSettings = {

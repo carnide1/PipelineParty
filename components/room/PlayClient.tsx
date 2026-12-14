@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import toast from "react-hot-toast";
 import { Button } from "@/components/ui/Button";
 import { TextInput } from "@/components/ui/TextInput";
 import { useAuth } from "@/contexts/AuthProvider";
-import { submitRoomAnswer, timeoutRoomTurn } from "@/lib/rooms";
+import {
+  submitRoomAnswer,
+  timeoutRoomTurn,
+  updateRoomDraft,
+} from "@/lib/rooms";
 import type { RoomDoc } from "@/types/room";
 
 function hearts(lives: number, max: number) {
@@ -46,6 +50,8 @@ export function PlayClient({
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);
   const [now, setNow] = useState(0);
+  const draftTimer = useRef<number | null>(null);
+  const lastPublishedDraft = useRef("");
 
   const game = room.game;
   const sortedPlayers = useMemo(
@@ -60,6 +66,15 @@ export function PlayClient({
     ? Math.max(0, Math.ceil((game.turnDeadlineAt - now) / 1000))
     : 0;
 
+  // Fresh input box whenever the active seat / turn clock changes.
+  useEffect(() => {
+    const handle = window.setTimeout(() => {
+      setAnswer("");
+      lastPublishedDraft.current = "";
+    }, 0);
+    return () => window.clearTimeout(handle);
+  }, [game?.activeSeat, game?.turnStartedAt]);
+
   useEffect(() => {
     let id = 0;
     const tick = () => setNow(Date.now());
@@ -73,6 +88,20 @@ export function PlayClient({
       window.clearInterval(id);
     };
   }, []);
+
+  function publishDraft(value: string) {
+    if (!uid || !isMyTurn) return;
+    if (draftTimer.current) window.clearTimeout(draftTimer.current);
+    draftTimer.current = window.setTimeout(() => {
+      if (value === lastPublishedDraft.current) return;
+      lastPublishedDraft.current = value;
+      void updateRoomDraft({ code: room.code, uid, draft: value }).catch(
+        (err) => {
+          console.warn("[PipelineParty] updateRoomDraft failed", err);
+        },
+      );
+    }, 120);
+  }
 
   // Schedule exactly once per turn deadline. Do NOT depend on `now` — the
   // 250ms tick was clearing this timeout before it could fire.
@@ -241,7 +270,11 @@ export function PlayClient({
           <TextInput
             label="Your answer"
             value={answer}
-            onChange={(e) => setAnswer(e.target.value)}
+            onChange={(e) => {
+              const value = e.target.value;
+              setAnswer(value);
+              publishDraft(value);
+            }}
             placeholder="Type a valid answer"
             autoFocus
           />
@@ -250,9 +283,19 @@ export function PlayClient({
           </Button>
         </form>
       ) : (
-        <p className="text-sm opacity-70">
-          Waiting for {active?.name ?? "the next player"}…
-        </p>
+        <section className="space-y-2 rounded-2xl border border-black/10 bg-white/85 p-4">
+          <p className="text-sm opacity-70">
+            Waiting for {active?.name ?? "the next player"}…
+          </p>
+          <p className="text-sm">
+            <span className="opacity-60">Live input: </span>
+            <span className="font-mono">
+              {(game.draftAnswer ?? "").length > 0
+                ? game.draftAnswer
+                : "…"}
+            </span>
+          </p>
+        </section>
       )}
 
       <Button type="button" variant="ghost" onClick={onLeave}>

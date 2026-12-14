@@ -1,7 +1,7 @@
 # PipelineParty — Codebase snapshot
 
 **Status:** Living summary of the **as-built** app  
-**Last updated:** 2026-12-14 (leave mid-game ends match)  
+**Last updated:** 2026-12-14 (live typing draft)  
 **Local path:** `C:\PipelineParty`  
 **GitHub:** `https://github.com/carnide1/PipelineParty.git`  
 **Firebase project:** `pipelineparty-31d3b`
@@ -57,6 +57,7 @@ Private multiplayer study party game. Players pick a display name (no email acco
 - Clockwise seats; random first active seat on start
 - End screen shows standings; host rematch returns to same room code lobby
 - Leaving during `playing` ends the match for everyone (`endReason` notes who left; sole remaining living player wins if applicable)
+- Active player’s draft is mirrored to `game.draftAnswer` (debounced ~120ms) so others see typing live
 
 ## Content
 

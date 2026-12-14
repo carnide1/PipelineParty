@@ -182,6 +182,7 @@ describe("gameEngine", () => {
         roundIndex: 1,
         winnerUid: null,
         askedQuestionIds: [],
+        draftAnswer: "",
       },
     };
 

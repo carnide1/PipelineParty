@@ -91,6 +91,7 @@ function dealQuestion(args: {
     roundIndex: args.roundIndex,
     winnerUid: null,
     askedQuestionIds: args.askedQuestionIds,
+    draftAnswer: "",
   };
 }
 
@@ -114,6 +115,7 @@ function withNewTurnClock(
     activeSeat,
     turnStartedAt: now,
     turnDeadlineAt: now + turnSeconds * 1000,
+    draftAnswer: "",
   };
 }
 
