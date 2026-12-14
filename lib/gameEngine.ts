@@ -97,7 +97,6 @@ function dealQuestion(args: {
 function shouldDrawNewQuestion(
   game: GameState,
   settings: RoomSettings,
-  _players: PlayerState[],
 ): boolean {
   // V1: rotate after N accepted answers on this prompt.
   // (Full-circle rotation can be re-added later without breaking packs.)
@@ -287,7 +286,7 @@ export function submitAnswer(args: {
     };
   }
 
-  if (shouldDrawNewQuestion(nextGame, room.settings, players)) {
+  if (shouldDrawNewQuestion(nextGame, room.settings)) {
     const asked = nextGame.askedQuestionIds.includes(nextGame.questionId)
       ? nextGame.askedQuestionIds
       : [...nextGame.askedQuestionIds, nextGame.questionId];
@@ -346,7 +345,7 @@ export function timeoutTurn(args: {
     throw new Error("Active player missing");
   }
 
-  let players = room.players.map((p) => {
+  const players = room.players.map((p) => {
     if (p.seat !== game.activeSeat) return p;
     const lives = Math.max(0, p.lives - 1);
     return {
@@ -381,7 +380,7 @@ export function timeoutTurn(args: {
     };
   }
 
-  if (shouldDrawNewQuestion(nextGame, room.settings, players)) {
+  if (shouldDrawNewQuestion(nextGame, room.settings)) {
     const asked = nextGame.askedQuestionIds.includes(nextGame.questionId)
       ? nextGame.askedQuestionIds
       : [...nextGame.askedQuestionIds, nextGame.questionId];

@@ -45,7 +45,7 @@ export function PlayClient({
   const { uid } = useAuth();
   const [answer, setAnswer] = useState("");
   const [busy, setBusy] = useState(false);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(0);
 
   const game = room.game;
   const sortedPlayers = useMemo(
@@ -61,8 +61,17 @@ export function PlayClient({
     : 0;
 
   useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 250);
-    return () => window.clearInterval(id);
+    let id = 0;
+    const tick = () => setNow(Date.now());
+    // Avoid sync setState-in-effect lint by scheduling the first tick.
+    const boot = window.setTimeout(() => {
+      tick();
+      id = window.setInterval(tick, 250);
+    }, 0);
+    return () => {
+      window.clearTimeout(boot);
+      window.clearInterval(id);
+    };
   }, []);
 
   useEffect(() => {

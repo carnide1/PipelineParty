@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 import { LobbyClient } from "@/components/room/LobbyClient";
 import { Button } from "@/components/ui/Button";
@@ -19,10 +19,6 @@ export function RoomGate({ code }: { code: string }) {
 
   const alreadyIn =
     !!uid && !!room?.players.some((player) => player.uid === uid);
-
-  useEffect(() => {
-    setJoinError(null);
-  }, [code, name]);
 
   async function onJoin() {
     if (!uid) return;
@@ -83,7 +79,10 @@ export function RoomGate({ code }: { code: string }) {
         <TextInput
           label="Your name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setJoinError(null);
+            setName(e.target.value);
+          }}
           maxLength={16}
           placeholder="e.g. Jordan"
         />

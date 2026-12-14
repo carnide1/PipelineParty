@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local Quercus export — never lint/commit this tree.
+    "content/raw/**",
   ]),
 ]);
 

@@ -116,10 +116,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       );
     } catch (err) {
       clearTimeout(timeoutId);
-      if (!cancelled) {
-        setError(mapAuthError(err));
-        setReady(true);
-      }
+      // Defer so we don't call setState synchronously inside the effect body.
+      queueMicrotask(() => {
+        if (!cancelled) {
+          setError(mapAuthError(err));
+          setReady(true);
+        }
+      });
     }
 
     return () => {

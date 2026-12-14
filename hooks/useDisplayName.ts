@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   isValidDisplayName,
   normalizeDisplayName,
@@ -9,13 +9,9 @@ import {
 } from "@/lib/displayName";
 
 export function useDisplayName() {
-  const [name, setNameState] = useState("");
-  const [hydrated, setHydrated] = useState(false);
-
-  useEffect(() => {
-    setNameState(readStoredDisplayName());
-    setHydrated(true);
-  }, []);
+  const [name, setNameState] = useState(() =>
+    typeof window === "undefined" ? "" : readStoredDisplayName(),
+  );
 
   const setName = useCallback((value: string) => {
     const normalized = normalizeDisplayName(value);
@@ -28,7 +24,7 @@ export function useDisplayName() {
   return {
     name,
     setName,
-    hydrated,
+    hydrated: true,
     valid: isValidDisplayName(name),
   };
 }

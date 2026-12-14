@@ -14,7 +14,7 @@ import type { RoomDoc } from "@/types/room";
 export function LobbyClient({ room }: { room: RoomDoc }) {
   const { uid } = useAuth();
   const router = useRouter();
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"start" | "rematch" | "leave" | null>(null);
 
   const isHost = uid === room.hostUid;
   const canStart =
@@ -27,9 +27,11 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
     [room.players],
   );
 
+  // Prefer the live origin so copied links always match the current host.
   const appUrl =
-    process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ??
-    (typeof window !== "undefined" ? window.location.origin : "");
+    typeof window !== "undefined"
+      ? window.location.origin
+      : (process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, "") ?? "");
 
   async function copyCode() {
     try {
@@ -51,37 +53,37 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
 
   async function onStart() {
     if (!uid) return;
-    setBusy(true);
+    setBusy("start");
     try {
       await startRoomGame({ code: room.code, hostUid: uid });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not start.");
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
   async function onRematch() {
     if (!uid) return;
-    setBusy(true);
+    setBusy("rematch");
     try {
       await rematchRoom({ code: room.code, hostUid: uid });
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not rematch.");
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   }
 
   async function onLeave() {
     if (!uid) return;
-    setBusy(true);
+    setBusy("leave");
     try {
       await leaveRoom({ code: room.code, uid });
       router.push("/");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not leave.");
-      setBusy(false);
+      setBusy(null);
     }
   }
 
@@ -90,7 +92,8 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
       <EndClient
         room={room}
         isHost={isHost}
-        busy={busy}
+        busy={busy !== null}
+        rematchBusy={busy === "rematch"}
         onRematch={() => void onRematch()}
         onLeave={() => void onLeave()}
       />
@@ -148,14 +151,23 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
 
       <div className="flex flex-wrap gap-3">
         {isHost ? (
-          <Button type="button" onClick={onStart} disabled={!canStart || busy}>
-            {busy ? "Starting…" : "Start game"}
+          <Button
+            type="button"
+            onClick={onStart}
+            disabled={!canStart || busy !== null}
+          >
+            {busy === "start" ? "Starting…" : "Start game"}
           </Button>
         ) : (
           <p className="text-sm opacity-70">Waiting for the host to start…</p>
         )}
-        <Button type="button" variant="ghost" onClick={onLeave} disabled={busy}>
-          Leave
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={onLeave}
+          disabled={busy !== null}
+        >
+          {busy === "leave" ? "Leaving…" : "Leave"}
         </Button>
       </div>
     </main>

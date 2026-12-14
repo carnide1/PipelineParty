@@ -6,27 +6,24 @@ import { normalizeRoomCode } from "@/lib/roomCode";
 import type { RoomDoc } from "@/types/room";
 
 export function useRoom(code: string | undefined) {
+  const normalized = code ? normalizeRoomCode(code) : "";
   const [room, setRoom] = useState<RoomDoc | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(() => Boolean(normalized));
+  const [error, setError] = useState<string | null>(() =>
+    normalized ? null : "Missing room code.",
+  );
 
   useEffect(() => {
-    if (!code) {
-      setRoom(null);
-      setLoading(false);
-      setError("Missing room code.");
+    if (!normalized) {
       return;
     }
 
-    setLoading(true);
-    setError(null);
-
     const unsub = subscribeRoom(
-      normalizeRoomCode(code),
+      normalized,
       (next) => {
         setRoom(next);
         setLoading(false);
-        if (!next) setError("Room not found.");
+        setError(next ? null : "Room not found.");
       },
       (err) => {
         setError(err.message);
@@ -35,7 +32,7 @@ export function useRoom(code: string | undefined) {
     );
 
     return () => unsub();
-  }, [code]);
+  }, [normalized]);
 
   return { room, loading, error };
 }

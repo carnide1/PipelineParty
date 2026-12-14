@@ -14,12 +14,14 @@ export function EndClient({
   room,
   isHost,
   busy,
+  rematchBusy = false,
   onRematch,
   onLeave,
 }: {
   room: RoomDoc;
   isHost: boolean;
   busy: boolean;
+  rematchBusy?: boolean;
   onRematch: () => void;
   onLeave: () => void;
 }) {
@@ -77,7 +79,7 @@ export function EndClient({
       <div className="flex flex-wrap gap-3">
         {isHost ? (
           <Button type="button" onClick={onRematch} disabled={busy}>
-            {busy ? "Resetting…" : "Back to lobby"}
+            {rematchBusy ? "Resetting…" : "Back to lobby"}
           </Button>
         ) : (
           <p className="text-sm opacity-70">
