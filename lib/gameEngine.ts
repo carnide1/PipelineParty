@@ -200,6 +200,15 @@ export function startGame(args: {
   };
 }
 
+export type SubmitAnswerResult = {
+  room: EngineRoom;
+  /** True when the answer was accepted and the turn advanced. */
+  accepted: boolean;
+  /** True when the active player gained a life from streak. */
+  gainedLife: boolean;
+  reason?: "empty" | "used" | "invalid";
+};
+
 export function submitAnswer(args: {
   room: EngineRoom;
   pack: QuestionPack;
@@ -207,7 +216,7 @@ export function submitAnswer(args: {
   input: string;
   now?: number;
   random?: () => number;
-}): EngineRoom {
+}): SubmitAnswerResult {
   const { room, pack, uid, input } = args;
   const now = args.now ?? Date.now();
 
@@ -235,12 +244,27 @@ export function submitAnswer(args: {
     usedNormalized: game.usedAnswers,
   });
   if (!result.ok) {
-    throw new Error(result.reason);
+    // Empty input: no penalty. Used/invalid: break streak, same turn continues.
+    if (result.reason === "empty") {
+      return { room, accepted: false, gainedLife: false, reason: "empty" };
+    }
+    const players = room.players.map((p) =>
+      p.uid === uid ? { ...p, streak: 0 } : p,
+    );
+    return {
+      room: { ...room, players },
+      accepted: false,
+      gainedLife: false,
+      reason: result.reason,
+    };
   }
 
-  let players = room.players.map((p) =>
+  const before = room.players.find((p) => p.uid === uid);
+  const players = room.players.map((p) =>
     p.uid === uid ? applyLifeGain(p, room.settings) : p,
   );
+  const after = players.find((p) => p.uid === uid);
+  const gainedLife = !!before && !!after && after.lives > before.lives;
 
   let nextGame: GameState = {
     ...game,
@@ -252,10 +276,14 @@ export function submitAnswer(args: {
   const winnerUid = findWinner(players);
   if (winnerUid) {
     return {
-      ...room,
-      status: "ended",
-      players,
-      game: { ...nextGame, winnerUid },
+      room: {
+        ...room,
+        status: "ended",
+        players,
+        game: { ...nextGame, winnerUid },
+      },
+      accepted: true,
+      gainedLife,
     };
   }
 
@@ -284,10 +312,14 @@ export function submitAnswer(args: {
   }
 
   return {
-    ...room,
-    status: "playing",
-    players,
-    game: nextGame,
+    room: {
+      ...room,
+      status: "playing",
+      players,
+      game: nextGame,
+    },
+    accepted: true,
+    gainedLife,
   };
 }
 

@@ -283,11 +283,18 @@ export async function rematchRoom(args: {
   });
 }
 
+export type SubmitRoomAnswerResult = {
+  room: RoomDoc;
+  accepted: boolean;
+  gainedLife: boolean;
+  reason?: "empty" | "used" | "invalid";
+};
+
 export async function submitRoomAnswer(args: {
   code: string;
   uid: string;
   input: string;
-}): Promise<RoomDoc> {
+}): Promise<SubmitRoomAnswerResult> {
   const code = normalizeRoomCode(args.code);
   const ref = roomRef(code);
 
@@ -309,13 +316,18 @@ export async function submitRoomAnswer(args: {
 
     const next = withPlayerUids({
       ...room,
-      status: updated.status,
-      players: updated.players,
-      game: updated.game,
+      status: updated.room.status,
+      players: updated.room.players,
+      game: updated.room.game,
       updatedAt: Date.now(),
     });
     tx.set(ref, next);
-    return next;
+    return {
+      room: next,
+      accepted: updated.accepted,
+      gainedLife: updated.gainedLife,
+      reason: updated.reason,
+    };
   });
 }
 
@@ -337,7 +349,9 @@ export async function timeoutRoomTurn(args: {
     }
 
     const now = Date.now();
-    if (now < room.game.turnDeadlineAt) {
+    const expectedSeat = room.game.activeSeat;
+    const expectedDeadline = room.game.turnDeadlineAt;
+    if (now < expectedDeadline) {
       return room;
     }
 
@@ -359,6 +373,8 @@ export async function timeoutRoomTurn(args: {
       return next;
     } catch {
       // Another client already advanced the turn.
+      // expectedSeat/expectedDeadline kept for clearer race debugging if needed.
+      void expectedSeat;
       return room;
     }
   });

@@ -3,9 +3,11 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
+import { EndClient } from "@/components/room/EndClient";
 import { PlayClient } from "@/components/room/PlayClient";
 import { Button } from "@/components/ui/Button";
 import { useAuth } from "@/contexts/AuthProvider";
+import { loadPack } from "@/lib/loadPack";
 import { leaveRoom, rematchRoom, startRoomGame } from "@/lib/rooms";
 import type { RoomDoc } from "@/types/room";
 
@@ -84,36 +86,28 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
   }
 
   if (room.status === "ended") {
-    const winner = room.players.find((p) => p.uid === room.game?.winnerUid);
     return (
-      <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-6 p-6">
-        <h1 className="text-3xl font-semibold">Game over</h1>
-        <p className="text-lg">
-          {winner ? (
-            <>
-              Winner: <strong>{winner.name}</strong>
-            </>
-          ) : (
-            "No winner this round."
-          )}
-        </p>
-        <div className="flex flex-wrap gap-3">
-          {isHost ? (
-            <Button type="button" onClick={onRematch} disabled={busy}>
-              Back to lobby
-            </Button>
-          ) : null}
-          <Button type="button" variant="secondary" onClick={onLeave} disabled={busy}>
-            Leave
-          </Button>
-        </div>
-      </main>
+      <EndClient
+        room={room}
+        isHost={isHost}
+        busy={busy}
+        onRematch={() => void onRematch()}
+        onLeave={() => void onLeave()}
+      />
     );
   }
 
   if (room.status === "playing") {
     return <PlayClient room={room} onLeave={() => void onLeave()} />;
   }
+
+  const packTitle = (() => {
+    try {
+      return loadPack(room.packId).title;
+    } catch {
+      return room.packId;
+    }
+  })();
 
   return (
     <main className="mx-auto flex w-full max-w-lg flex-1 flex-col gap-6 p-6">
@@ -126,6 +120,7 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
           {room.players.length}/{room.settings.maxPlayers} players · need{" "}
           {room.settings.minPlayers} to start
         </p>
+        <p className="text-sm opacity-70">Pack: {packTitle}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">

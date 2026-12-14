@@ -7,8 +7,11 @@ import { Button } from "@/components/ui/Button";
 import { TextInput } from "@/components/ui/TextInput";
 import { useAuth } from "@/contexts/AuthProvider";
 import { useDisplayName } from "@/hooks/useDisplayName";
+import { DEFAULT_PACK_ID, loadPack } from "@/lib/loadPack";
 import { createRoom, joinRoom } from "@/lib/rooms";
 import { normalizeRoomCode } from "@/lib/roomCode";
+
+const defaultPackTitle = loadPack(DEFAULT_PACK_ID).title;
 
 export function HomeClient() {
   const router = useRouter();
@@ -68,6 +71,9 @@ export function HomeClient() {
         <p className="text-base opacity-75">
           Pick a name, create a room, and share the code — or join one that is
           already open.
+        </p>
+        <p className="text-sm opacity-60">
+          Current pack: <span className="font-medium">{defaultPackTitle}</span>
         </p>
       </div>
 

@@ -247,6 +247,245 @@
         "polysaccharide"
       ],
       "module": "biochemistry"
+    },
+    {
+      "id": "q016",
+      "prompt": "Name a muscle in the human body.",
+      "answers": [
+        "biceps",
+        "triceps",
+        "quadriceps",
+        "hamstring",
+        "gastrocnemius",
+        "deltoid",
+        "pectoralis major",
+        "latissimus dorsi",
+        "gluteus maximus",
+        "trapezius",
+        "rectus abdominis",
+        "soleus"
+      ],
+      "module": "anatomy"
+    },
+    {
+      "id": "q017",
+      "prompt": "Name a part of a neuron.",
+      "answers": [
+        "soma",
+        "cell body",
+        "axon",
+        "dendrite",
+        "myelin",
+        "myelin sheath",
+        "axon terminal",
+        "synapse",
+        "node of ranvier",
+        "nucleus"
+      ],
+      "module": "neuroscience"
+    },
+    {
+      "id": "q018",
+      "prompt": "Name an electrolyte commonly discussed in physiology.",
+      "answers": [
+        "sodium",
+        "na",
+        "potassium",
+        "k",
+        "calcium",
+        "ca",
+        "magnesium",
+        "mg",
+        "chloride",
+        "cl",
+        "bicarbonate",
+        "phosphate"
+      ],
+      "module": "physiology"
+    },
+    {
+      "id": "q019",
+      "prompt": "Name a base found in DNA.",
+      "answers": [
+        "adenine",
+        "thymine",
+        "guanine",
+        "cytosine",
+        "a",
+        "t",
+        "g",
+        "c"
+      ],
+      "module": "biochemistry"
+    },
+    {
+      "id": "q020",
+      "prompt": "Name a type of white blood cell.",
+      "answers": [
+        "neutrophil",
+        "lymphocyte",
+        "monocyte",
+        "eosinophil",
+        "basophil",
+        "t cell",
+        "b cell",
+        "nk cell",
+        "natural killer cell",
+        "macrophage"
+      ],
+      "module": "physiology"
+    },
+    {
+      "id": "q021",
+      "prompt": "Name a sense organ.",
+      "answers": [
+        "eye",
+        "ear",
+        "nose",
+        "tongue",
+        "skin",
+        "eyes",
+        "ears"
+      ],
+      "module": "anatomy"
+    },
+    {
+      "id": "q022",
+      "prompt": "Name a state of matter.",
+      "answers": ["solid", "liquid", "gas", "plasma"],
+      "module": "physics"
+    },
+    {
+      "id": "q023",
+      "prompt": "Name a branch of the autonomic nervous system.",
+      "answers": [
+        "sympathetic",
+        "parasympathetic",
+        "enteric",
+        "sympathetic nervous system",
+        "parasympathetic nervous system"
+      ],
+      "module": "neuroscience"
+    },
+    {
+      "id": "q024",
+      "prompt": "Name a fat-soluble vitamin.",
+      "answers": [
+        "vitamin a",
+        "vitamin d",
+        "vitamin e",
+        "vitamin k",
+        "a",
+        "d",
+        "e",
+        "k"
+      ],
+      "module": "nutrition"
+    },
+    {
+      "id": "q025",
+      "prompt": "Name a valve in the heart.",
+      "answers": [
+        "tricuspid",
+        "tricuspid valve",
+        "mitral",
+        "mitral valve",
+        "bicuspid",
+        "bicuspid valve",
+        "aortic",
+        "aortic valve",
+        "pulmonary",
+        "pulmonic",
+        "pulmonary valve"
+      ],
+      "module": "physiology"
+    },
+    {
+      "id": "q026",
+      "prompt": "Name a cloud type.",
+      "answers": [
+        "cirrus",
+        "cumulus",
+        "stratus",
+        "nimbus",
+        "cumulonimbus",
+        "altostratus",
+        "cirrostratus",
+        "stratocumulus"
+      ],
+      "module": "general"
+    },
+    {
+      "id": "q027",
+      "prompt": "Name an organelle found in eukaryotic cells.",
+      "answers": [
+        "nucleus",
+        "mitochondria",
+        "mitochondrion",
+        "endoplasmic reticulum",
+        "er",
+        "golgi",
+        "golgi apparatus",
+        "lysosome",
+        "ribosome",
+        "chloroplast",
+        "vacuole",
+        "peroxisome"
+      ],
+      "module": "cell-biology"
+    },
+    {
+      "id": "q028",
+      "prompt": "Name a hormone.",
+      "answers": [
+        "insulin",
+        "glucagon",
+        "adrenaline",
+        "epinephrine",
+        "cortisol",
+        "thyroxine",
+        "t3",
+        "t4",
+        "estrogen",
+        "testosterone",
+        "oxytocin",
+        "melatonin",
+        "growth hormone",
+        "gh"
+      ],
+      "module": "physiology"
+    },
+    {
+      "id": "q029",
+      "prompt": "Name a programming paradigm.",
+      "answers": [
+        "object oriented",
+        "oop",
+        "functional",
+        "procedural",
+        "imperative",
+        "declarative",
+        "logic",
+        "event driven"
+      ],
+      "module": "general"
+    },
+    {
+      "id": "q030",
+      "prompt": "Name a bone of the skull.",
+      "answers": [
+        "frontal",
+        "parietal",
+        "temporal",
+        "occipital",
+        "sphenoid",
+        "ethmoid",
+        "mandible",
+        "maxilla",
+        "zygomatic",
+        "nasal"
+      ],
+      "module": "anatomy"
     }
   ]
 }

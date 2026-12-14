@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test \"lib/**/*.test.ts\""
+    "test": "tsx --test \"lib/**/*.test.ts\"",
+    "validate-packs": "tsx scripts/validate-packs.ts"
   },
   "dependencies": {
     "firebase": "^12.17.1",

@@ -83,9 +83,37 @@ describe("gameEngine", () => {
       now: 2_000,
       random: () => 0,
     });
-    assert.equal(after.game?.usedAnswers.includes("prophase"), true);
-    assert.equal(after.game?.activeSeat, 1);
-    assert.equal(after.players.find((p) => p.uid === "a")?.streak, 1);
+    assert.equal(after.accepted, true);
+    assert.equal(after.room.game?.usedAnswers.includes("prophase"), true);
+    assert.equal(after.room.game?.activeSeat, 1);
+    assert.equal(after.room.players.find((p) => p.uid === "a")?.streak, 1);
+  });
+
+  it("resets streak on invalid answer without advancing turn", () => {
+    const started = startGame({
+      room: lobbyRoom(),
+      pack,
+      now: 1_000,
+      random: () => 0,
+    });
+    const withStreak: EngineRoom = {
+      ...started,
+      players: started.players.map((p) =>
+        p.uid === "a" ? { ...p, streak: 2 } : p,
+      ),
+    };
+    const after = submitAnswer({
+      room: withStreak,
+      pack,
+      uid: "a",
+      input: "not-a-real-answer",
+      now: 2_000,
+      random: () => 0,
+    });
+    assert.equal(after.accepted, false);
+    assert.equal(after.reason, "invalid");
+    assert.equal(after.room.game?.activeSeat, 0);
+    assert.equal(after.room.players.find((p) => p.uid === "a")?.streak, 0);
   });
 
   it("timeout reduces a life and can eliminate", () => {
@@ -157,6 +185,7 @@ describe("gameEngine", () => {
     };
 
     const answers = ["prophase", "metaphase", "anaphase"] as const;
+    let gained = false;
     for (const answer of answers) {
       room = {
         ...room,
@@ -169,7 +198,7 @@ describe("gameEngine", () => {
             }
           : room.game,
       };
-      room = submitAnswer({
+      const result = submitAnswer({
         room,
         pack,
         uid: "a",
@@ -177,11 +206,14 @@ describe("gameEngine", () => {
         now: (room.game?.turnStartedAt ?? 0) + 1,
         random: () => 0,
       });
+      room = result.room;
+      if (result.gainedLife) gained = true;
     }
 
     const ada = room.players.find((p) => p.uid === "a");
     assert.equal(ada?.lives, 3);
     assert.equal(ada?.streak, 0);
+    assert.equal(gained, true);
   });
 
   it("resetToLobby clears game state", () => {

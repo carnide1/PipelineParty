@@ -1,7 +1,7 @@
 # PipelineParty — Codebase snapshot
 
 **Status:** Living summary of the **as-built** app  
-**Last updated:** 2026-12-14  
+**Last updated:** 2026-12-14 (Phases 8–10 polish)  
 **Local path:** `C:\PipelineParty`  
 **GitHub:** `https://github.com/carnide1/PipelineParty.git`  
 **Firebase project:** `pipelineparty-31d3b`
@@ -49,11 +49,19 @@ Private multiplayer study party game. Players pick a display name (no email acco
 
 ## Game rules (as built)
 
-- Starting lives **3**, max **4**, streak **3** correct → +1 life
-- Turn timer **15s**; deadline stored on room; clients call `timeoutRoomTurn` when due
+- Starting lives **3**, max **4**, streak **3** correct → +1 life (segmented bar in play UI)
+- Invalid/used answers reset streak but keep the same turn; empty input is ignored
+- Turn timer **15s**; deadline stored on room; active client times out first, others back up +1s
 - Answers normalized (case/punct/space); must match pack aliases; no reuse on current question
 - New question after **3** accepted answers on the current prompt
 - Clockwise seats; random first active seat on start
+- End screen shows standings; host rematch returns to same room code lobby
+
+## Content
+
+- Default pack: `data/packs/sample-v1.json` (**30** questions)
+- `npm run validate-packs` fails if any question has fewer than 3 answers
+- Home + lobby show the active pack title
 
 ---
 

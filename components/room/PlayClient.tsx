@@ -9,7 +9,30 @@ import { submitRoomAnswer, timeoutRoomTurn } from "@/lib/rooms";
 import type { RoomDoc } from "@/types/room";
 
 function hearts(lives: number, max: number) {
-  return Array.from({ length: max }, (_, i) => (i < lives ? "♥" : "♡")).join("");
+  return Array.from({ length: max }, (_, i) => (i < lives ? "♥" : "♡")).join(
+    " ",
+  );
+}
+
+function StreakBar({
+  streak,
+  need,
+}: {
+  streak: number;
+  need: number;
+}) {
+  return (
+    <div className="flex gap-1">
+      {Array.from({ length: need }, (_, i) => (
+        <div
+          key={i}
+          className={`h-2 flex-1 rounded-full ${
+            i < streak ? "bg-[var(--pp-accent)]" : "bg-black/10"
+          }`}
+        />
+      ))}
+    </div>
+  );
 }
 
 export function PlayClient({
@@ -46,33 +69,47 @@ export function PlayClient({
     if (!game || room.status !== "playing") return;
     if (Date.now() < game.turnDeadlineAt) return;
 
+    // Active player fires sooner; others back up after +1s.
+    const delay = isMyTurn ? 400 : 1400;
     const handle = window.setTimeout(() => {
       void timeoutRoomTurn({ code: room.code }).catch(() => {
         // Ignore races / permission noise; snapshot will catch up.
       });
-    }, 400);
+    }, delay);
 
     return () => window.clearTimeout(handle);
-  }, [game, game?.turnDeadlineAt, room.code, room.status, now]);
+  }, [game, game?.turnDeadlineAt, room.code, room.status, now, isMyTurn]);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
     if (!uid || !isMyTurn) return;
     setBusy(true);
     try {
-      await submitRoomAnswer({ code: room.code, uid, input: answer });
-      setAnswer("");
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Could not submit.";
+      const result = await submitRoomAnswer({
+        code: room.code,
+        uid,
+        input: answer,
+      });
+      if (result.accepted) {
+        setAnswer("");
+        if (result.gainedLife) {
+          toast.success("Extra life earned!");
+        }
+        return;
+      }
+
       const friendly =
-        message === "invalid"
-          ? "Not on the answer list."
-          : message === "used"
-            ? "Already used for this question."
-            : message === "empty"
+        result.reason === "invalid"
+          ? "Not on the answer list — streak reset."
+          : result.reason === "used"
+            ? "Already used for this question — streak reset."
+            : result.reason === "empty"
               ? "Type an answer first."
-              : message;
+              : "Could not submit.";
       toast.error(friendly);
+      if (result.reason !== "empty") setAnswer("");
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not submit.");
     } finally {
       setBusy(false);
     }
@@ -91,7 +128,13 @@ export function PlayClient({
           </p>
           <h1 className="text-2xl font-semibold tracking-tight">Live round</h1>
         </div>
-        <div className="rounded-xl bg-white/80 px-3 py-2 text-center border border-black/10">
+        <div
+          className={`rounded-xl border px-3 py-2 text-center ${
+            secondsLeft <= 5
+              ? "border-red-300 bg-red-50"
+              : "border-black/10 bg-white/80"
+          }`}
+        >
           <p className="text-xs opacity-60">Timer</p>
           <p className="text-2xl font-semibold tabular-nums">{secondsLeft}s</p>
         </div>
@@ -101,47 +144,64 @@ export function PlayClient({
         <p className="text-sm opacity-70">Question</p>
         <p className="mt-1 text-xl font-semibold">{game.questionText}</p>
         <p className="mt-3 text-sm">
-          Turn:{" "}
-          <strong>{active?.name ?? "—"}</strong>
+          Turn: <strong>{active?.name ?? "—"}</strong>
           {isMyTurn ? " (you)" : ""}
+        </p>
+        <p className="mt-1 text-xs opacity-60">
+          {game.acceptedThisQuestion}/{room.settings.answersPerQuestion} answers
+          this prompt
         </p>
       </section>
 
-      <section className="space-y-2 rounded-2xl border border-black/10 bg-white/85 p-4">
+      <section className="space-y-3 rounded-2xl border border-black/10 bg-white/85 p-4">
         <p className="text-sm font-medium opacity-70">Players</p>
-        <ul className="space-y-2 text-sm">
-          {sortedPlayers.map((player) => (
-            <li key={player.uid} className="flex items-center justify-between gap-2">
-              <span className={player.eliminated ? "opacity-40 line-through" : ""}>
-                {player.name}
-                {player.uid === uid ? " (you)" : ""}
-              </span>
-              <span className="tabular-nums text-[var(--pp-accent)]">
-                {hearts(player.lives, room.settings.maxLives)}
-                <span className="ml-2 opacity-60">
-                  streak {player.streak}/{room.settings.streakForLife}
-                </span>
-              </span>
-            </li>
-          ))}
+        <ul className="space-y-3 text-sm">
+          {sortedPlayers.map((player) => {
+            const isActive = player.seat === game.activeSeat;
+            return (
+              <li
+                key={player.uid}
+                className={`rounded-xl px-3 py-2 ${
+                  isActive ? "bg-[var(--pp-accent-soft)]" : "bg-transparent"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={
+                      player.eliminated ? "opacity-40 line-through" : ""
+                    }
+                  >
+                    {player.name}
+                    {player.uid === uid ? " (you)" : ""}
+                    {isActive ? " · answering" : ""}
+                  </span>
+                  <span className="tabular-nums text-[var(--pp-accent)]">
+                    {hearts(player.lives, room.settings.maxLives)}
+                  </span>
+                </div>
+                {!player.eliminated ? (
+                  <div className="mt-2">
+                    <div className="mb-1 flex justify-between text-[11px] opacity-60">
+                      <span>Extra life</span>
+                      <span>
+                        {player.streak}/{room.settings.streakForLife}
+                      </span>
+                    </div>
+                    <StreakBar
+                      streak={player.streak}
+                      need={room.settings.streakForLife}
+                    />
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
         </ul>
-        {me ? (
-          <div className="pt-2">
-            <div className="mb-1 flex justify-between text-xs opacity-70">
-              <span>Extra life bar</span>
-              <span>
-                {me.streak}/{room.settings.streakForLife}
-              </span>
-            </div>
-            <div className="h-2 overflow-hidden rounded-full bg-black/10">
-              <div
-                className="h-full bg-[var(--pp-accent)] transition-all"
-                style={{
-                  width: `${Math.min(100, (me.streak / room.settings.streakForLife) * 100)}%`,
-                }}
-              />
-            </div>
-          </div>
+        {me && !me.eliminated ? (
+          <p className="text-xs opacity-60">
+            Land {room.settings.streakForLife} correct answers in a row for an
+            extra heart (max {room.settings.maxLives}).
+          </p>
         ) : null}
       </section>
 
