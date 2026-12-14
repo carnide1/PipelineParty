@@ -89,7 +89,7 @@ describe("gameEngine", () => {
     assert.equal(after.room.players.find((p) => p.uid === "a")?.streak, 1);
   });
 
-  it("resets streak on invalid answer without advancing turn", () => {
+  it("resets streak and advances turn on invalid answer", () => {
     const started = startGame({
       room: lobbyRoom(),
       pack,
@@ -112,8 +112,9 @@ describe("gameEngine", () => {
     });
     assert.equal(after.accepted, false);
     assert.equal(after.reason, "invalid");
-    assert.equal(after.room.game?.activeSeat, 0);
+    assert.equal(after.room.game?.activeSeat, 1);
     assert.equal(after.room.players.find((p) => p.uid === "a")?.streak, 0);
+    assert.equal(after.room.players.find((p) => p.uid === "a")?.lives, 3);
   });
 
   it("timeout reduces a life and can eliminate", () => {

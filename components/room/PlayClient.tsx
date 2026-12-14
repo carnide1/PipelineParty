@@ -122,9 +122,9 @@ export function PlayClient({
 
       const friendly =
         result.reason === "invalid"
-          ? "Not on the answer list — streak reset."
+          ? "Not on the list — turn passed."
           : result.reason === "used"
-            ? "Already used for this question — streak reset."
+            ? "Already used — turn passed."
             : result.reason === "empty"
               ? "Type an answer first."
               : "Could not submit.";

@@ -243,15 +243,48 @@ export function submitAnswer(args: {
     usedNormalized: game.usedAnswers,
   });
   if (!result.ok) {
-    // Empty input: no penalty. Used/invalid: break streak, same turn continues.
+    // Empty input: no penalty. Used/invalid: break streak and end the turn.
     if (result.reason === "empty") {
       return { room, accepted: false, gainedLife: false, reason: "empty" };
     }
+
     const players = room.players.map((p) =>
       p.uid === uid ? { ...p, streak: 0 } : p,
     );
+    let nextGame: GameState = {
+      ...game,
+      turnsThisQuestion: game.turnsThisQuestion + 1,
+    };
+
+    if (shouldDrawNewQuestion(nextGame, room.settings)) {
+      const asked = nextGame.askedQuestionIds.includes(nextGame.questionId)
+        ? nextGame.askedQuestionIds
+        : [...nextGame.askedQuestionIds, nextGame.questionId];
+      nextGame = dealQuestion({
+        pack,
+        askedQuestionIds: asked,
+        activeSeat: advanceClockwise(players, game.activeSeat),
+        roundIndex: nextGame.roundIndex + 1,
+        now,
+        turnSeconds: room.settings.turnSeconds,
+        random: args.random,
+      });
+    } else {
+      nextGame = withNewTurnClock(
+        nextGame,
+        advanceClockwise(players, game.activeSeat),
+        now,
+        room.settings.turnSeconds,
+      );
+    }
+
     return {
-      room: { ...room, players },
+      room: {
+        ...room,
+        status: "playing",
+        players,
+        game: nextGame,
+      },
       accepted: false,
       gainedLife: false,
       reason: result.reason,
