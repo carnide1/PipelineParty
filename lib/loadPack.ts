@@ -1,11 +1,14 @@
 import type { QuestionPack } from "@/types/content";
+import coursePack from "@/data/packs/course-ece552-v1.json";
 import samplePack from "@/data/packs/sample-v1.json";
 
 const PACKS: Record<string, QuestionPack> = {
+  [coursePack.id]: coursePack as QuestionPack,
   [samplePack.id]: samplePack as QuestionPack,
 };
 
-export const DEFAULT_PACK_ID = samplePack.id;
+/** Default for new rooms: ECE552 course pack. */
+export const DEFAULT_PACK_ID = coursePack.id;
 
 export function listPacks(): Array<Pick<QuestionPack, "id" | "title">> {
   return Object.values(PACKS).map((pack) => ({

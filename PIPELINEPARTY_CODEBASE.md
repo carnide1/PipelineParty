@@ -1,7 +1,7 @@
 # PipelineParty — Codebase snapshot
 
 **Status:** Living summary of the **as-built** app  
-**Last updated:** 2026-12-14 (Phases 8–10 polish)  
+**Last updated:** 2026-12-14 (Phase 11 ECE552 pack)  
 **Local path:** `C:\PipelineParty`  
 **GitHub:** `https://github.com/carnide1/PipelineParty.git`  
 **Firebase project:** `pipelineparty-31d3b`
@@ -59,9 +59,12 @@ Private multiplayer study party game. Players pick a display name (no email acco
 
 ## Content
 
-- Default pack: `data/packs/sample-v1.json` (**30** questions)
+- Default pack: `data/packs/course-ece552-v1.json` (**100** original category prompts for ECE552)
+- Fallback/demo pack: `data/packs/sample-v1.json` (**30** questions)
+- Raw Quercus export lives under `content/raw/` (gitignored; do not commit PDFs)
 - `npm run validate-packs` fails if any question has fewer than 3 answers
 - Home + lobby show the active pack title
+- Prompts are original study prompts inspired by lectures/exams — not copies of exam questions
 
 ---
 

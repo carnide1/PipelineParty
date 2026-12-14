@@ -1,0 +1,606 @@
+{
+  "id": "course-ece552-v1",
+  "title": "ECE552 Computer Architecture",
+  "questions": [
+    {
+      "id": "ece001",
+      "prompt": "Name a stage of the classic 5-stage RISC pipeline.",
+      "answers": ["fetch", "instruction fetch", "if", "f", "decode", "instruction decode", "id", "d", "execute", "ex", "x", "memory", "memory access", "mem", "m", "writeback", "write back", "wb", "w", "register read"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece002",
+      "prompt": "Name a category of pipeline hazard.",
+      "answers": ["structural", "structural hazard", "data", "data hazard", "control", "control hazard", "raw", "war", "waw", "read after write", "write after read", "write after write", "branch hazard", "resource conflict"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece003",
+      "prompt": "Name a way to deal with a data hazard in a pipeline.",
+      "answers": ["forwarding", "bypassing", "bypass", "stall", "stalling", "interlock", "nop insertion", "insert nops", "bubble", "compiler scheduling", "instruction scheduling", "code reordering", "register renaming", "pipeline interlock"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece004",
+      "prompt": "Name a pipeline register that sits between two stages of the classic 5-stage pipeline.",
+      "answers": ["if/id", "id/ex", "ex/mem", "mem/wb", "f/d", "d/x", "x/m", "m/w", "if/id register", "id/ex register", "ex/mem register", "mem/wb register", "pipeline latch", "pipeline register"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece005",
+      "prompt": "Name something that gets carried along in a pipeline register from one stage to the next.",
+      "answers": ["pc", "program counter", "instruction", "opcode", "control signals", "operand", "operands", "register values", "immediate", "destination register", "rd", "alu result", "load data", "write data", "branch target", "rs", "rt"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece006",
+      "prompt": "Name a source or location a forwarding path can take its value from.",
+      "answers": ["ex/mem", "mem/wb", "alu output", "alu result", "ex/mem register", "mem/wb register", "memory output", "load data", "data memory output", "write back stage", "writeback value", "execute stage output", "pipeline register", "cache output"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece007",
+      "prompt": "Name a cause of a structural hazard.",
+      "answers": ["single memory port", "unified memory", "shared memory port", "single register file write port", "limited register file ports", "non-pipelined functional unit", "unpipelined divider", "shared alu", "limited functional units", "single alu", "unified cache", "resource conflict", "port conflict", "single adder"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece008",
+      "prompt": "Name a technique that reduces the cost of control hazards.",
+      "answers": ["branch prediction", "branch delay slot", "delay slot", "early branch resolution", "branch target buffer", "btb", "predicated execution", "predication", "speculation", "speculative execution", "static prediction", "dynamic prediction", "loop unrolling", "conditional move", "cmov", "branch folding", "fetch both paths"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece009",
+      "prompt": "Name an event that can force a pipeline flush.",
+      "answers": ["branch misprediction", "mispredict", "misprediction", "exception", "interrupt", "trap", "page fault", "jump", "mis-speculation", "misspeculation", "system call", "syscall", "illegal instruction", "context switch", "divide by zero", "tlb miss", "wrong path fetch"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece010",
+      "prompt": "Name a component of a simple processor datapath.",
+      "answers": ["alu", "register file", "pc", "program counter", "instruction memory", "data memory", "control unit", "adder", "mux", "multiplexer", "sign extender", "immediate generator", "instruction register", "imem", "dmem", "decoder", "i-cache", "d-cache", "shifter"],
+      "module": "pipeline"
+    },
+    {
+      "id": "ece011",
+      "prompt": "Name a metric used to describe processor performance.",
+      "answers": ["cpi", "ipc", "execution time", "runtime", "latency", "throughput", "mips", "flops", "clock rate", "clock frequency", "frequency", "speedup", "cycle time", "clock period", "response time", "gflops", "cycles per instruction", "instructions per cycle", "instructions per second"],
+      "module": "performance"
+    },
+    {
+      "id": "ece012",
+      "prompt": "Name a factor in the iron law of processor performance.",
+      "answers": ["instruction count", "cpi", "cycles per instruction", "clock period", "cycle time", "clock frequency", "frequency", "clock rate", "seconds per cycle", "instructions per program", "program length", "ic", "tc", "clock speed"],
+      "module": "performance"
+    },
+    {
+      "id": "ece013",
+      "prompt": "Name a way to improve processor performance.",
+      "answers": ["reduce cpi", "increase clock frequency", "faster clock", "reduce instruction count", "pipelining", "parallelism", "caching", "caches", "better compiler", "compiler optimization", "branch prediction", "superscalar", "out of order execution", "multithreading", "multicore", "better isa", "smaller process node", "prefetching", "increase ipc"],
+      "module": "performance"
+    },
+    {
+      "id": "ece014",
+      "prompt": "Name a benchmark suite or standard benchmark program.",
+      "answers": ["spec", "spec cpu", "specint", "specfp", "spec cpu2017", "linpack", "dhrystone", "whetstone", "geekbench", "parsec", "splash-2", "splash", "mlperf", "tpc", "coremark", "embench", "stream", "cinebench", "sysmark", "mibench"],
+      "module": "performance"
+    },
+    {
+      "id": "ece015",
+      "prompt": "Name a reason parallel speedup falls short of ideal.",
+      "answers": ["serial portion", "sequential fraction", "amdahl's law", "amdahl", "synchronization overhead", "communication overhead", "load imbalance", "memory bandwidth", "diminishing returns", "lock contention", "false sharing", "critical section", "sequential code", "parallel overhead", "cache contention", "barriers", "serial bottleneck"],
+      "module": "performance"
+    },
+    {
+      "id": "ece016",
+      "prompt": "Name a throughput-style metric.",
+      "answers": ["instructions per second", "mips", "flops", "gflops", "requests per second", "transactions per second", "tps", "jobs per hour", "tasks per hour", "bandwidth", "ipc", "queries per second", "qps", "frames per second", "fps", "bytes per second", "operations per second", "ops"],
+      "module": "performance"
+    },
+    {
+      "id": "ece017",
+      "prompt": "Name a way to summarize performance across several benchmarks.",
+      "answers": ["arithmetic mean", "geometric mean", "harmonic mean", "weighted mean", "weighted average", "average", "mean", "geomean", "median", "normalized execution time", "speedup", "total execution time", "weighted arithmetic mean", "composite score"],
+      "module": "performance"
+    },
+    {
+      "id": "ece018",
+      "prompt": "Name a technique for reducing processor power consumption.",
+      "answers": ["dvfs", "dynamic voltage and frequency scaling", "voltage scaling", "frequency scaling", "clock gating", "power gating", "dark silicon", "lower voltage", "sleep mode", "turbo boost", "big.little", "heterogeneous cores", "smaller transistors", "low power mode", "throttling", "thermal throttling"],
+      "module": "performance"
+    },
+    {
+      "id": "ece019",
+      "prompt": "Name a structure used in dynamic branch prediction.",
+      "answers": ["btb", "branch target buffer", "bht", "branch history table", "pht", "pattern history table", "ras", "return address stack", "ghr", "global history register", "history register", "saturating counter", "2-bit counter", "branch target cache", "tage table", "choice predictor", "selector table", "local history table"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece020",
+      "prompt": "Name a type of branch predictor.",
+      "answers": ["static", "bimodal", "2-bit", "two-bit", "gshare", "gselect", "tournament", "local", "global", "perceptron", "tage", "hybrid", "correlating", "two-level", "bht", "combining", "neural", "always taken", "always not taken", "2-level adaptive", "yags"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece021",
+      "prompt": "Name a kind of control-flow instruction.",
+      "answers": ["conditional branch", "unconditional branch", "jump", "call", "return", "indirect jump", "indirect branch", "jal", "jalr", "beq", "bne", "jr", "ret", "procedure call", "function call", "trap", "syscall", "switch statement", "branch", "j", "loop branch", "blt", "bge"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece022",
+      "prompt": "Name a static branch prediction strategy.",
+      "answers": ["predict taken", "predict not taken", "always taken", "always not taken", "btfn", "backward taken forward not taken", "backward taken", "forward not taken", "compiler hints", "profile-guided", "profile guided", "branch hints", "opcode-based", "static hint bit", "taken", "not taken", "predict by direction", "likely hint"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece023",
+      "prompt": "Name a cost of a branch misprediction.",
+      "answers": ["pipeline flush", "flush", "lost cycles", "wasted cycles", "wasted work", "wasted energy", "energy waste", "refill penalty", "misprediction penalty", "performance loss", "squashed instructions", "increased cpi", "mispredict penalty", "refetch", "recovery time", "stall", "squash", "discarded work"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece024",
+      "prompt": "Name a state of a 2-bit saturating counter branch predictor.",
+      "answers": ["strongly taken", "weakly taken", "weakly not taken", "strongly not taken", "st", "wt", "wnt", "snt", "11", "10", "01", "00", "strong taken", "weak taken", "weak not taken", "strong not taken", "strongly not-taken", "weakly not-taken"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece025",
+      "prompt": "Name a type of branch that is hard to predict.",
+      "answers": ["indirect branch", "indirect jump", "data-dependent branch", "data dependent", "loop exit", "return", "virtual function call", "switch statement", "random branch", "alternating branch", "pointer chasing", "unpredictable branch", "input dependent", "first iteration branch", "irregular branch", "short loop", "hash lookup branch", "jump table"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece026",
+      "prompt": "Name something that can be used to index a branch predictor table.",
+      "answers": ["pc", "program counter", "branch address", "global history", "ghr", "local history", "pc xor ghr", "pc xor history", "path history", "branch pc", "low bits of pc", "address bits", "history register", "branch history", "pc hash", "xor of pc and history", "instruction address"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece027",
+      "prompt": "Name a field you might find in a BTB entry.",
+      "answers": ["tag", "branch pc", "target", "target address", "branch target", "valid bit", "valid", "prediction bits", "prediction", "branch type", "counter", "history bits", "lru bits", "pc tag", "predicted direction", "return flag", "fall-through address", "saturating counter"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece028",
+      "prompt": "Name a way to avoid or eliminate a branch altogether.",
+      "answers": ["predication", "predicated execution", "conditional move", "cmov", "loop unrolling", "branch delay slot", "if-conversion", "if conversion", "inlining", "select instruction", "lookup table", "branchless code", "conditional execution", "bit tricks", "min max instruction", "csel", "hyperblock", "function inlining", "table lookup"],
+      "module": "branch-prediction"
+    },
+    {
+      "id": "ece029",
+      "prompt": "Name a structure found in an out-of-order processor.",
+      "answers": ["reservation station", "rs", "rob", "reorder buffer", "cdb", "common data bus", "map table", "rename table", "free list", "issue queue", "iq", "physical register file", "prf", "load store queue", "lsq", "scheduler", "architectural register file", "rat", "register alias table", "load queue", "store queue", "instruction window", "active list", "scoreboard", "checkpoint table"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece030",
+      "prompt": "Name a dynamic scheduling technique or algorithm.",
+      "answers": ["tomasulo", "tomasulo's algorithm", "scoreboard", "scoreboarding", "cdc 6600", "register renaming", "out of order execution", "ooo", "reservation stations", "r10k", "mips r10000", "reorder buffer", "issue queue scheduling", "dataflow execution", "speculative execution", "p6", "dynamic scheduling", "ibm 360/91"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece031",
+      "prompt": "Name a kind of data dependence.",
+      "answers": ["raw", "war", "waw", "true dependence", "anti dependence", "antidependence", "output dependence", "name dependence", "control dependence", "flow dependence", "read after write", "write after read", "write after write", "false dependence", "data dependence", "memory dependence", "rar"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece032",
+      "prompt": "Name a hazard or dependence that register renaming removes.",
+      "answers": ["war", "waw", "anti dependence", "antidependence", "output dependence", "false dependence", "name dependence", "write after read", "write after write", "false dependency", "anti", "output", "false hazard", "name hazard", "register reuse"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece033",
+      "prompt": "Name a stage in an out-of-order processor pipeline.",
+      "answers": ["fetch", "decode", "rename", "dispatch", "issue", "execute", "writeback", "write back", "complete", "commit", "retire", "register read", "schedule", "wakeup", "select", "allocate", "memory", "broadcast", "graduate"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece034",
+      "prompt": "Name something stored in a reorder buffer entry.",
+      "answers": ["destination register", "dest reg", "result", "result value", "value", "pc", "exception bit", "exception flag", "done bit", "ready bit", "complete bit", "instruction type", "old physical register", "old mapping", "previous mapping", "physical register", "branch prediction info", "store address", "valid bit", "opcode", "architectural register", "tag"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece035",
+      "prompt": "Name an event that can cause an exception or interrupt.",
+      "answers": ["page fault", "divide by zero", "overflow", "arithmetic overflow", "illegal instruction", "interrupt", "syscall", "system call", "tlb miss", "misaligned access", "timer interrupt", "io interrupt", "protection violation", "segmentation fault", "breakpoint", "trap", "undefined opcode", "floating point exception", "external interrupt", "keyboard interrupt", "memory fault"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece036",
+      "prompt": "Name a field you might find in a reservation station entry.",
+      "answers": ["opcode", "operation", "operand tag", "source tag", "operand value", "vj", "vk", "qj", "qk", "busy", "busy bit", "ready bit", "ready", "destination tag", "dest tag", "valid bit", "src1", "src2", "tag", "immediate", "source operand", "result tag"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece037",
+      "prompt": "Name a reason an instruction cannot be dispatched or issued yet.",
+      "answers": ["operand not ready", "no free reservation station", "rob full", "reorder buffer full", "no free physical register", "free list empty", "functional unit busy", "structural hazard", "issue queue full", "waiting on dependence", "raw dependence", "load store queue full", "cache miss", "memory dependence", "resource conflict", "no free rob entry", "cdb busy", "waiting for source"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece038",
+      "prompt": "Name a benefit of out-of-order execution.",
+      "answers": ["hides latency", "latency hiding", "higher ilp", "better utilization", "functional unit utilization", "tolerates cache misses", "higher ipc", "better performance", "lower cpi", "hides memory latency", "fewer stalls", "dynamic scheduling around hazards", "exploits parallelism", "executes independent instructions", "hides dependences", "speedup", "overlaps long latency"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece039",
+      "prompt": "Name a cost or drawback of an out-of-order core.",
+      "answers": ["power", "area", "complexity", "verification cost", "wakeup logic", "select logic", "large rob", "energy", "design cost", "heat", "cam logic", "scheduler complexity", "bypass network", "more transistors", "hardware cost", "recovery overhead", "register file ports", "lsq complexity", "cycle time pressure", "power consumption"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece040",
+      "prompt": "Name a step used to recover after a branch misprediction in a speculative processor.",
+      "answers": ["flush pipeline", "flush", "squash", "squash younger instructions", "restore map table", "rollback", "rob walk", "walk the rob", "checkpoint restore", "restore checkpoint", "free list restore", "redirect fetch", "reset pc", "clear rob", "recover free list", "discard wrong path", "invalidate wrong path", "restore rename state", "refetch", "return physical registers to free list"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece041",
+      "prompt": "Name a type of functional unit in a modern core.",
+      "answers": ["alu", "integer alu", "fp adder", "fp multiplier", "fpu", "divider", "multiplier", "load store unit", "lsu", "branch unit", "agu", "address generation unit", "simd unit", "vector unit", "floating point unit", "integer multiplier", "shifter", "load unit", "store unit", "crypto unit", "adder", "mac unit"],
+      "module": "dynamic-scheduling"
+    },
+    {
+      "id": "ece042",
+      "prompt": "Name a technique used to exploit instruction-level parallelism.",
+      "answers": ["pipelining", "superscalar", "out of order execution", "ooo", "vliw", "loop unrolling", "software pipelining", "speculation", "branch prediction", "register renaming", "trace scheduling", "instruction scheduling", "dynamic scheduling", "static scheduling", "multiple issue", "tomasulo", "predication", "value prediction", "epic", "dual issue", "list scheduling"],
+      "module": "ilp"
+    },
+    {
+      "id": "ece043",
+      "prompt": "Name a factor that limits available ILP.",
+      "answers": ["data dependences", "raw dependence", "true dependence", "control dependence", "branch mispredictions", "branches", "window size", "instruction window", "rob size", "memory latency", "finite registers", "limited registers", "cache misses", "memory dependences", "pointer chasing", "serial code", "dependence chains", "fetch bandwidth", "limited issue width", "inherent program dependences", "aliasing"],
+      "module": "ilp"
+    },
+    {
+      "id": "ece044",
+      "prompt": "Name a compiler optimization that helps expose instruction-level parallelism.",
+      "answers": ["loop unrolling", "software pipelining", "instruction scheduling", "trace scheduling", "list scheduling", "inlining", "function inlining", "register allocation", "strength reduction", "if-conversion", "superblock formation", "hyperblock", "code motion", "loop fusion", "common subexpression elimination", "dead code elimination", "constant folding", "loop interchange", "speculative code motion", "tree height reduction"],
+      "module": "ilp"
+    },
+    {
+      "id": "ece045",
+      "prompt": "Name a kind of speculation a processor can perform.",
+      "answers": ["branch speculation", "branch prediction", "value prediction", "load speculation", "memory dependence speculation", "memory dependence prediction", "address prediction", "return address prediction", "prefetching", "speculative execution", "speculative load", "control speculation", "data speculation", "store-to-load forwarding speculation", "way prediction", "target prediction", "cache hit speculation", "load value prediction"],
+      "module": "ilp"
+    },
+    {
+      "id": "ece046",
+      "prompt": "Name a real out-of-order processor or processor family.",
+      "answers": ["mips r10000", "r10k", "r10000", "alpha 21264", "pentium pro", "p6", "core 2", "skylake", "zen", "zen 4", "apple m1", "m1", "cortex-a76", "power4", "power9", "intel core", "amd ryzen", "ryzen", "golden cove", "neoverse", "pentium 4", "alpha 21364", "sandy bridge", "haswell", "firestorm", "boom", "xiangshan"],
+      "module": "ilp"
+    },
+    {
+      "id": "ece047",
+      "prompt": "Name a hardware structure whose size limits how far ahead a processor can look for parallelism.",
+      "answers": ["rob", "reorder buffer", "instruction window", "issue queue", "reservation stations", "physical register file", "load store queue", "lsq", "scheduler", "free list", "instruction queue", "fetch buffer", "store queue", "load queue", "active list", "branch checkpoints", "map table checkpoints", "register file", "window", "rename registers"],
+      "module": "ilp"
+    },
+    {
+      "id": "ece048",
+      "prompt": "Name a hardware cost that grows sharply as issue width increases.",
+      "answers": ["bypass network", "forwarding network", "register file ports", "register file", "wakeup logic", "select logic", "issue queue", "rename logic", "dependence check logic", "reorder buffer ports", "cache ports", "fetch bandwidth", "power", "area", "wire delay", "instruction window", "comparators", "result buses", "cdb", "decode logic", "dependency checking"],
+      "module": "superscalar"
+    },
+    {
+      "id": "ece049",
+      "prompt": "Name a processor style that can issue multiple instructions per cycle.",
+      "answers": ["superscalar", "vliw", "epic", "out of order", "ooo", "dual issue", "dual-issue", "multiple issue", "smt", "simultaneous multithreading", "wide issue", "static multiple issue", "dynamic multiple issue", "itanium", "multi-issue", "n-wide", "4-wide", "vector processor", "simd"],
+      "module": "superscalar"
+    },
+    {
+      "id": "ece050",
+      "prompt": "Name a reason designers stop making cores wider and wider.",
+      "answers": ["diminishing returns", "power", "area", "limited ilp", "complexity", "clock speed", "cycle time", "wire delay", "bypass network", "register file ports", "energy", "heat", "branch mispredictions", "verification", "design cost", "cache bandwidth", "dependences", "fetch limits", "power wall", "cost", "difficulty scaling", "memory wall"],
+      "module": "superscalar"
+    },
+    {
+      "id": "ece051",
+      "prompt": "Name a term or feature associated with VLIW processors.",
+      "answers": ["long instruction word", "bundle", "instruction bundle", "compiler scheduling", "static scheduling", "explicit parallelism", "nop padding", "nops", "code bloat", "itanium", "epic", "ti c6x", "trace scheduling", "slots", "issue slot", "software pipelining", "predication", "rotating registers", "lockstep execution", "multiflow", "binary compatibility problem", "transmeta crusoe"],
+      "module": "superscalar"
+    },
+    {
+      "id": "ece052",
+      "prompt": "Name a drawback of VLIW.",
+      "answers": ["code bloat", "nop padding", "binary incompatibility", "no binary compatibility", "unpredictable latency", "unpredictable latencies", "compiler dependent", "compiler complexity", "cache miss stalls", "hard to schedule", "static scheduling limits", "large code size", "poor code density", "recompilation", "lockstep stalls", "wasted slots", "hard to find parallelism statically", "not backward compatible", "memory latency variability"],
+      "module": "superscalar"
+    },
+    {
+      "id": "ece053",
+      "prompt": "Name a way to get past a CPI of one.",
+      "answers": ["superscalar", "vliw", "multiple issue", "multicore", "multi-core", "smt", "multithreading", "simultaneous multithreading", "wide issue", "epic", "out of order", "dual issue", "simd", "vector processing", "parallel execution", "multiprocessing", "multiple pipelines", "multiple functional units", "cmp", "gpu", "instruction level parallelism", "ilp"],
+      "module": "superscalar"
+    },
+    {
+      "id": "ece054",
+      "prompt": "Name a field of a memory address that a cache uses.",
+      "answers": ["tag", "index", "offset", "block offset", "set index", "byte offset", "line offset", "word offset", "set", "cache index", "block address", "line index", "tag bits", "index bits", "offset bits", "valid bit", "way", "page offset"],
+      "module": "caches"
+    },
+    {
+      "id": "ece055",
+      "prompt": "Name a cache organization.",
+      "answers": ["direct-mapped", "direct mapped", "set-associative", "set associative", "fully associative", "fully-associative", "n-way set associative", "2-way", "4-way", "8-way", "two-way set associative", "four-way set associative", "1-way", "skewed associative", "victim cache", "sector cache", "unified cache", "split cache", "banked cache", "way-predicted"],
+      "module": "caches"
+    },
+    {
+      "id": "ece056",
+      "prompt": "Name a cache replacement policy.",
+      "answers": ["lru", "least recently used", "fifo", "first in first out", "random", "pseudo-lru", "plru", "pseudo lru", "nru", "lfu", "least frequently used", "mru", "clock", "second chance", "opt", "belady", "tree plru", "rrip", "srrip", "drrip", "not recently used", "round robin"],
+      "module": "caches"
+    },
+    {
+      "id": "ece057",
+      "prompt": "Name a cache write policy or write-miss policy.",
+      "answers": ["write-through", "write through", "write-back", "write back", "write-allocate", "write allocate", "no-write-allocate", "no write allocate", "write-around", "write around", "fetch on write", "write-no-allocate", "write buffer", "copy-back", "copy back", "store-through", "write coalescing", "write combining", "allocate on write", "non-allocating write"],
+      "module": "caches"
+    },
+    {
+      "id": "ece058",
+      "prompt": "Name a category of cache miss.",
+      "answers": ["compulsory", "capacity", "conflict", "cold", "cold start", "coherence", "coherency", "first reference", "compulsory miss", "capacity miss", "conflict miss", "coherence miss", "invalidation miss", "true sharing", "false sharing", "collision", "mapping miss", "cold miss", "tlb miss"],
+      "module": "caches"
+    },
+    {
+      "id": "ece059",
+      "prompt": "Name a technique for reducing cache miss rate.",
+      "answers": ["larger cache", "bigger cache", "higher associativity", "more associativity", "larger blocks", "bigger block size", "prefetching", "victim cache", "loop interchange", "loop tiling", "blocking", "tiling", "compiler optimization", "data layout optimization", "stream buffer", "better replacement policy", "way prediction", "array merging", "loop fusion", "hardware prefetching", "software prefetching", "cache partitioning"],
+      "module": "caches"
+    },
+    {
+      "id": "ece060",
+      "prompt": "Name something stored in a cache line besides the data itself.",
+      "answers": ["tag", "valid bit", "valid", "dirty bit", "dirty", "lru bits", "lru", "replacement bits", "coherence state", "mesi state", "ecc", "parity", "state bits", "prefetch bit", "reference bit", "shared bit", "lock bit", "metadata", "owner bit", "age bits", "protection bits", "tag bits"],
+      "module": "caches"
+    },
+    {
+      "id": "ece061",
+      "prompt": "Name a level or component of the memory hierarchy.",
+      "answers": ["registers", "register file", "l1", "l1 cache", "l2", "l2 cache", "l3", "l3 cache", "llc", "last level cache", "main memory", "dram", "ram", "disk", "ssd", "hard drive", "flash", "tlb", "sram", "tape", "victim cache", "cache", "scratchpad", "hbm", "page file", "swap", "storage"],
+      "module": "caches"
+    },
+    {
+      "id": "ece062",
+      "prompt": "Name a program access pattern that caches take advantage of.",
+      "answers": ["temporal locality", "spatial locality", "temporal", "spatial", "sequential access", "loop reuse", "stride access", "array traversal", "unit stride", "repeated access", "locality of reference", "working set", "instruction loops", "stack access", "streaming access", "sequential instruction fetch", "reuse", "row-major traversal", "inner loop accesses", "locality", "reuse distance"],
+      "module": "caches"
+    },
+    {
+      "id": "ece063",
+      "prompt": "Name a metric used to evaluate a cache or memory system.",
+      "answers": ["hit rate", "miss rate", "amat", "average memory access time", "hit time", "miss penalty", "mpki", "misses per kilo instruction", "misses per instruction", "mpi", "cpi", "bandwidth", "latency", "access time", "effective access time", "hit ratio", "miss ratio", "traffic", "bus utilization", "memory stall cycles", "throughput"],
+      "module": "caches"
+    },
+    {
+      "id": "ece064",
+      "prompt": "Name a kind of hardware prefetcher or prefetching approach.",
+      "answers": ["stream buffer", "stream prefetcher", "stride prefetcher", "next-line prefetcher", "next line", "sequential prefetch", "software prefetch", "hardware prefetch", "markov prefetcher", "correlation prefetcher", "stride", "pointer prefetching", "runahead", "runahead execution", "helper thread", "instruction prefetch", "tagged prefetch", "delta prefetcher", "spatial prefetcher", "region prefetch", "prefetch instruction", "demand fetch"],
+      "module": "caches"
+    },
+    {
+      "id": "ece065",
+      "prompt": "Name a technique that reduces miss penalty or hides cache miss latency.",
+      "answers": ["critical word first", "early restart", "write buffer", "multilevel cache", "l2 cache", "non-blocking cache", "lockup-free cache", "victim cache", "prefetching", "out of order execution", "hit under miss", "miss under miss", "mshr", "miss status holding register", "runahead execution", "multithreading", "stream buffer", "read priority over write", "load bypassing", "store buffer", "bypass"],
+      "module": "caches"
+    },
+    {
+      "id": "ece066",
+      "prompt": "Name a term from virtual memory.",
+      "answers": ["page", "page table", "tlb", "page fault", "frame", "page frame", "vpn", "ppn", "virtual page number", "physical page number", "page offset", "mmu", "swap", "swapping", "paging", "demand paging", "virtual address", "physical address", "translation", "page table entry", "pte", "segment", "segmentation", "address space", "page table walk", "asid", "huge page", "inverted page table"],
+      "module": "memory"
+    },
+    {
+      "id": "ece067",
+      "prompt": "Name a memory technology.",
+      "answers": ["sram", "dram", "flash", "nand", "nand flash", "nor flash", "ssd", "hbm", "ddr", "ddr4", "ddr5", "gddr", "lpddr", "edram", "rom", "eeprom", "pcm", "phase change memory", "mram", "reram", "3d xpoint", "optane", "sdram", "hard disk", "hdd", "cam", "fram"],
+      "module": "memory"
+    },
+    {
+      "id": "ece068",
+      "prompt": "Name a DRAM organization term.",
+      "answers": ["row buffer", "bank", "channel", "rank", "refresh", "row", "column", "cell", "sense amplifier", "row hit", "row miss", "ras", "cas", "dimm", "memory controller", "page hit", "precharge", "activate", "chip", "bank conflict", "bit line", "word line", "row activation", "burst", "open page policy", "closed page policy"],
+      "module": "memory"
+    },
+    {
+      "id": "ece069",
+      "prompt": "Name a field you might find in a page table entry.",
+      "answers": ["ppn", "physical page number", "frame number", "page frame number", "valid bit", "valid", "present bit", "dirty bit", "dirty", "reference bit", "accessed bit", "permissions", "protection bits", "read bit", "write bit", "execute bit", "user bit", "supervisor bit", "cacheable bit", "global bit", "asid", "disk address", "swap location"],
+      "module": "memory"
+    },
+    {
+      "id": "ece070",
+      "prompt": "Name something that can cause a page fault.",
+      "answers": ["page not in memory", "non-resident page", "first access", "first touch", "swapped out page", "invalid access", "protection violation", "copy-on-write", "copy on write", "demand paging", "unmapped address", "null pointer dereference", "segmentation fault", "stack growth", "lazy allocation", "write to read-only page", "invalid address", "memory-mapped file access", "page evicted", "missing page table entry", "accessing unallocated memory"],
+      "module": "memory"
+    },
+    {
+      "id": "ece071",
+      "prompt": "Name a way to increase memory bandwidth.",
+      "answers": ["banking", "memory banking", "interleaving", "memory interleaving", "wider bus", "wider memory bus", "multiple channels", "more channels", "hbm", "high bandwidth memory", "prefetching", "faster clock", "ddr", "burst transfers", "burst mode", "multiple ports", "caching", "non-blocking caches", "more banks", "wider data path", "3d stacking", "multiported cache", "open row policy", "gddr"],
+      "module": "memory"
+    },
+    {
+      "id": "ece072",
+      "prompt": "Name a form of parallelism a computer can exploit.",
+      "answers": ["ilp", "tlp", "dlp", "instruction-level parallelism", "thread-level parallelism", "data-level parallelism", "task parallelism", "data parallelism", "request-level parallelism", "simd", "mimd", "pipeline parallelism", "bit-level parallelism", "loop-level parallelism", "memory-level parallelism", "mlp", "process-level parallelism", "vector parallelism", "pipelining", "multicore"],
+      "module": "multiprocessors"
+    },
+    {
+      "id": "ece073",
+      "prompt": "Name a synchronization primitive or atomic operation.",
+      "answers": ["lock", "mutex", "semaphore", "barrier", "spin lock", "spinlock", "test-and-set", "test and set", "compare-and-swap", "cas", "ll/sc", "load-linked store-conditional", "load linked store conditional", "fetch-and-add", "fetch and add", "atomic swap", "swap", "condition variable", "monitor", "ticket lock", "queue lock", "read-write lock", "atomic exchange", "futex", "tas", "reader-writer lock"],
+      "module": "multiprocessors"
+    },
+    {
+      "id": "ece074",
+      "prompt": "Name a memory consistency model.",
+      "answers": ["sequential consistency", "sc", "tso", "total store order", "relaxed consistency", "weak consistency", "weak ordering", "release consistency", "pso", "partial store order", "processor consistency", "causal consistency", "acquire release", "rmo", "relaxed memory order", "x86-tso", "arm memory model", "riscv rvwmo", "rvwmo", "eventual consistency", "linearizability", "c++ memory model"],
+      "module": "multiprocessors"
+    },
+    {
+      "id": "ece075",
+      "prompt": "Name a performance problem that shows up in shared-memory parallel programs.",
+      "answers": ["false sharing", "load imbalance", "lock contention", "synchronization overhead", "serial bottleneck", "amdahl's law", "communication overhead", "coherence traffic", "cache ping-pong", "ping-ponging", "barrier overhead", "true sharing", "memory bandwidth saturation", "race condition", "deadlock", "starvation", "numa effects", "cache thrashing", "critical section", "data race", "oversubscription", "bus contention"],
+      "module": "multiprocessors"
+    },
+    {
+      "id": "ece076",
+      "prompt": "Name an on-chip or system interconnect topology.",
+      "answers": ["bus", "ring", "mesh", "2d mesh", "crossbar", "torus", "hypercube", "tree", "fat tree", "noc", "network on chip", "star", "butterfly", "omega network", "point-to-point", "shared bus", "hierarchical bus", "switch", "dragonfly", "clos network", "flattened butterfly", "multistage network"],
+      "module": "multiprocessors"
+    },
+    {
+      "id": "ece077",
+      "prompt": "Name a parallel programming model or library.",
+      "answers": ["pthreads", "posix threads", "openmp", "mpi", "cuda", "opencl", "cilk", "tbb", "threading building blocks", "c++ threads", "java threads", "rust threads", "go routines", "goroutines", "message passing", "shared memory", "map reduce", "mapreduce", "spark", "hip", "sycl", "openacc", "rayon", "std::thread", "async await"],
+      "module": "multiprocessors"
+    },
+    {
+      "id": "ece078",
+      "prompt": "Name a cache coherence protocol.",
+      "answers": ["msi", "mesi", "moesi", "mesif", "mosi", "mi", "dragon", "firefly", "write-once", "illinois protocol", "directory protocol", "snooping protocol", "snoopy protocol", "write-invalidate", "write-update", "berkeley protocol", "token coherence", "mesi protocol", "msi protocol", "moesi protocol", "synapse", "si", "illinois"],
+      "module": "coherence"
+    },
+    {
+      "id": "ece079",
+      "prompt": "Name a state in a cache coherence protocol.",
+      "answers": ["modified", "shared", "invalid", "exclusive", "owned", "forward", "m", "s", "i", "e", "o", "f", "dirty", "clean", "transient state", "pending", "valid", "uncached", "exclusive clean", "shared clean", "owned dirty", "modified dirty", "busy", "ss", "sm"],
+      "module": "coherence"
+    },
+    {
+      "id": "ece080",
+      "prompt": "Name a type of cache coherence mechanism.",
+      "answers": ["snooping", "snoopy", "snoopy bus", "directory", "directory-based", "directory based", "broadcast", "bus snooping", "write-invalidate", "write-update", "invalidation based", "update based", "token coherence", "hybrid coherence", "full-map directory", "limited pointer directory", "sparse directory", "coarse vector directory", "home node", "software coherence", "hardware coherence", "probe filter", "snoop filter"],
+      "module": "coherence"
+    },
+    {
+      "id": "ece081",
+      "prompt": "Name a bus transaction or coherence message.",
+      "answers": ["busrd", "busrdx", "busupgr", "bus read", "bus read exclusive", "bus upgrade", "invalidate", "invalidation", "upgrade", "writeback", "flush", "read request", "read exclusive", "ack", "acknowledgment", "gets", "getm", "getx", "putm", "puts", "inv", "inv-ack", "data reply", "forward request", "intervention", "nack", "downgrade", "read miss", "write miss", "rfo", "read for ownership", "fwd-gets", "fwd-getm"],
+      "module": "coherence"
+    },
+    {
+      "id": "ece082",
+      "prompt": "Name a kind of cache miss that appears only in multiprocessors.",
+      "answers": ["true sharing", "false sharing", "coherence miss", "invalidation miss", "upgrade miss", "sharing miss", "communication miss", "coherency miss", "write miss to shared line", "invalidated line miss", "ping-pong miss", "4th c", "fourth c", "migratory sharing", "producer consumer miss", "stale data miss"],
+      "module": "coherence"
+    },
+    {
+      "id": "ece083",
+      "prompt": "Name something you might find in a directory entry.",
+      "answers": ["sharer list", "sharers", "bit vector", "presence bits", "state", "owner", "owner id", "dirty bit", "tag", "pointers", "sharer pointers", "valid bit", "coherence state", "exclusive bit", "full map", "node id", "home node", "ack counter", "lock bit", "pending bit", "overflow bit", "processor ids", "sharing vector", "busy bit"],
+      "module": "coherence"
+    },
+    {
+      "id": "ece084",
+      "prompt": "Name a problem that cache coherence protocols must solve.",
+      "answers": ["stale data", "stale copies", "write propagation", "write serialization", "inconsistent copies", "false sharing", "ping-ponging", "bus contention", "scalability", "race conditions", "coherence races", "deadlock", "livelock", "atomicity", "invalidation storms", "ordering", "memory ordering", "bandwidth", "protocol complexity", "directory overhead", "snoop traffic", "visibility of writes", "data inconsistency"],
+      "module": "coherence"
+    },
+    {
+      "id": "ece085",
+      "prompt": "Name a type of hardware multithreading.",
+      "answers": ["cgmt", "fgmt", "smt", "coarse-grained", "fine-grained", "coarse grained multithreading", "fine grained multithreading", "simultaneous multithreading", "simultaneous", "hyperthreading", "hyper-threading", "interleaved multithreading", "switch on event", "block multithreading", "temporal multithreading", "vertical multithreading", "horizontal multithreading", "barrel processor", "switch-on-miss", "round-robin threading", "cmp", "chip multithreading"],
+      "module": "multithreading"
+    },
+    {
+      "id": "ece086",
+      "prompt": "Name something that must be replicated for each hardware thread in an SMT core.",
+      "answers": ["pc", "program counter", "register file", "architectural registers", "rename map", "map table", "rat", "return address stack", "ras", "architectural state", "reorder buffer", "rob partition", "thread id", "load store queue partition", "interrupt state", "status registers", "thread control state", "tlb entries tags", "fetch buffer", "global history register", "instruction queue partition", "context", "rob"],
+      "module": "multithreading"
+    },
+    {
+      "id": "ece087",
+      "prompt": "Name a resource that SMT threads typically share.",
+      "answers": ["caches", "l1 cache", "l2 cache", "functional units", "alus", "issue queue", "reservation stations", "branch predictor", "btb", "tlb", "physical register file", "memory bandwidth", "fetch bandwidth", "execution units", "load store unit", "scheduler", "l3 cache", "instruction cache", "data cache", "pipeline", "memory system", "decode", "bypass network", "rename registers"],
+      "module": "multithreading"
+    },
+    {
+      "id": "ece088",
+      "prompt": "Name an event that might trigger a thread switch in a coarse-grained multithreaded processor.",
+      "answers": ["cache miss", "l2 miss", "l3 miss", "long latency operation", "long latency event", "page fault", "timer", "timer interrupt", "tlb miss", "memory access", "dram access", "divide", "floating point divide", "synchronization", "lock wait", "branch misprediction", "pipeline stall", "io wait", "remote memory access", "thread yield", "time slice expiring", "llc miss", "long stall"],
+      "module": "multithreading"
+    },
+    {
+      "id": "ece089",
+      "prompt": "Name a benefit of hardware multithreading.",
+      "answers": ["hides latency", "latency hiding", "higher utilization", "better utilization", "functional unit utilization", "higher throughput", "improved throughput", "tolerates cache misses", "tolerates memory latency", "fewer idle cycles", "better resource sharing", "more tlp", "exploits tlp", "cheap parallelism", "fills pipeline bubbles", "hides stalls", "fills idle slots", "lower cost than multicore", "energy efficiency", "efficient use of issue slots", "hides branch misprediction", "hides dependences"],
+      "module": "multithreading"
+    },
+    {
+      "id": "ece090",
+      "prompt": "Name a drawback of hardware multithreading.",
+      "answers": ["single thread slowdown", "slower single thread", "cache contention", "cache pollution", "resource contention", "shared resource contention", "more complexity", "complexity", "security side channels", "side channels", "spectre", "port contention", "larger register file", "more registers", "tlb thrashing", "unpredictable performance", "fairness", "interference", "lower per-thread ipc", "area overhead", "power", "hard to verify"],
+      "module": "multithreading"
+    },
+    {
+      "id": "ece091",
+      "prompt": "Name a reason to choose a multicore chip instead of one very wide core.",
+      "answers": ["simpler cores", "lower power", "better scalability", "less complexity", "tlp", "thread-level parallelism", "fault isolation", "easier design", "higher throughput", "lower energy", "ilp limits", "diminishing returns of wide issue", "shorter wires", "smaller bypass network", "replication", "modularity", "better energy efficiency", "easier verification", "power wall", "dedicated resources", "less contention", "better area efficiency"],
+      "module": "multithreading"
+    },
+    {
+      "id": "ece092",
+      "prompt": "Name a SIMD or vector instruction set extension.",
+      "answers": ["sse", "sse2", "avx", "avx2", "avx-512", "avx512", "mmx", "neon", "sve", "sve2", "altivec", "vmx", "rvv", "risc-v vector", "3dnow", "mmx extension", "helium", "mve", "vis", "msa", "cray vector", "vsx", "sse4", "amx", "ssse3"],
+      "module": "general"
+    },
+    {
+      "id": "ece093",
+      "prompt": "Name a term associated with GPU architecture or programming.",
+      "answers": ["warp", "thread block", "block", "grid", "simt", "kernel", "wavefront", "shared memory", "sm", "streaming multiprocessor", "cuda", "opencl", "cuda core", "tensor core", "gddr", "hbm", "compute unit", "lane", "thread divergence", "warp divergence", "coalescing", "memory coalescing", "register file", "warp scheduler", "texture memory", "ray tracing core", "rt core", "shader"],
+      "module": "general"
+    },
+    {
+      "id": "ece094",
+      "prompt": "Name a workload that is well suited to data-level parallelism.",
+      "answers": ["matrix multiplication", "matrix multiply", "gemm", "image processing", "graphics", "graphics rendering", "ml training", "machine learning", "deep learning", "convolution", "vector addition", "dot product", "video encoding", "video decoding", "fft", "scientific simulation", "stencil", "stencil computation", "blur filter", "saxpy", "neural network inference", "matrix addition", "ray tracing", "audio processing", "signal processing", "monte carlo simulation", "n-body", "pixel shading"],
+      "module": "general"
+    },
+    {
+      "id": "ece095",
+      "prompt": "Name a feature of vector processors.",
+      "answers": ["vector registers", "vector length register", "vlr", "chaining", "vector chaining", "strided access", "stride", "gather", "scatter", "gather/scatter", "masking", "mask register", "vector mask", "lanes", "vector lanes", "pipelined vector units", "deep pipelines", "vector load store", "conditional execution", "vector memory banks", "strip mining", "vector length", "stripmining", "multiple lanes", "vector functional unit"],
+      "module": "general"
+    },
+    {
+      "id": "ece096",
+      "prompt": "Name an instruction set architecture.",
+      "answers": ["x86", "x86-64", "amd64", "arm", "arm64", "aarch64", "armv8", "risc-v", "riscv", "mips", "power", "powerpc", "ppc", "sparc", "alpha", "ia-64", "itanium", "arm thumb", "thumb", "openrisc", "avr", "6502", "z80", "loongarch", "pa-risc", "vax", "68000", "m68k", "s390", "z/architecture", "intel 8086", "ibm 360"],
+      "module": "general"
+    },
+    {
+      "id": "ece097",
+      "prompt": "Name an addressing mode.",
+      "answers": ["immediate", "register", "register direct", "base plus displacement", "base+offset", "displacement", "pc-relative", "pc relative", "direct", "absolute", "indirect", "register indirect", "indexed", "scaled index", "autoincrement", "autodecrement", "pre-increment", "post-increment", "memory indirect", "base register", "base-displacement", "relative", "stack", "implied"],
+      "module": "general"
+    },
+    {
+      "id": "ece098",
+      "prompt": "Name a tool or simulator used to study computer architecture.",
+      "answers": ["gem5", "simplescalar", "champsim", "pin", "intel pin", "mcpat", "cacti", "sniper", "zsim", "ramulator", "dramsim", "dramsim3", "verilator", "systemc", "qemu", "spike", "valgrind", "cachegrind", "perf", "vtune", "modelsim", "vcs", "marss", "macsim", "ruby", "garnet", "simics", "trace-driven simulator"],
+      "module": "general"
+    },
+    {
+      "id": "ece099",
+      "prompt": "Name a hardware accelerator or specialized processor.",
+      "answers": ["gpu", "tpu", "fpga", "asic", "npu", "dsp", "neural engine", "ai accelerator", "ml accelerator", "video encoder", "crypto engine", "aes engine", "ipu", "vpu", "tensor core", "systolic array", "nic", "smartnic", "dpu", "isp", "image signal processor", "codec", "hardware decoder", "cgra", "apu", "xpu", "ray tracing unit", "hash engine"],
+      "module": "general"
+    },
+    {
+      "id": "ece100",
+      "prompt": "Name a typical characteristic of a RISC instruction set.",
+      "answers": ["fixed-length instructions", "fixed length instructions", "load/store architecture", "load store architecture", "many registers", "large register file", "simple instructions", "simple addressing modes", "regular encoding", "easy decode", "orthogonal instructions", "three-operand instructions", "easy to pipeline", "register-register operations", "few addressing modes", "uniform instruction format", "hardwired control", "compiler friendly", "one cycle per instruction", "single-cycle simple ops", "no memory operands in alu ops", "delay slots"],
+      "module": "general"
+    }
+  ]
+}
