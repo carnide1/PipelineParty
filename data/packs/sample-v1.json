@@ -1,0 +1,252 @@
+{
+  "id": "sample-v1",
+  "title": "Sample Study Pack",
+  "questions": [
+    {
+      "id": "q001",
+      "prompt": "Name a phase of mitosis.",
+      "answers": ["prophase", "metaphase", "anaphase", "telophase", "prometaphase"],
+      "module": "cell-biology"
+    },
+    {
+      "id": "q002",
+      "prompt": "Name a noble gas.",
+      "answers": ["helium", "neon", "argon", "krypton", "xenon", "radon", "he", "ne", "ar"],
+      "module": "chemistry"
+    },
+    {
+      "id": "q003",
+      "prompt": "Name an intermediate of glycolysis.",
+      "answers": [
+        "glucose",
+        "glucose-6-phosphate",
+        "g6p",
+        "fructose-6-phosphate",
+        "f6p",
+        "fructose-1,6-bisphosphate",
+        "fbp",
+        "dihydroxyacetone phosphate",
+        "dhap",
+        "glyceraldehyde-3-phosphate",
+        "g3p",
+        "gap",
+        "1,3-bisphosphoglycerate",
+        "3-phosphoglycerate",
+        "2-phosphoglycerate",
+        "phosphoenolpyruvate",
+        "pep",
+        "pyruvate"
+      ],
+      "module": "biochemistry"
+    },
+    {
+      "id": "q004",
+      "prompt": "Name a cranial nerve.",
+      "answers": [
+        "olfactory",
+        "optic",
+        "oculomotor",
+        "trochlear",
+        "trigeminal",
+        "abducens",
+        "facial",
+        "vestibulocochlear",
+        "glossopharyngeal",
+        "vagus",
+        "accessory",
+        "hypoglossal",
+        "cn i",
+        "cn ii",
+        "cn iii",
+        "cn x"
+      ],
+      "module": "anatomy"
+    },
+    {
+      "id": "q005",
+      "prompt": "Name a planet in our solar system.",
+      "answers": [
+        "mercury",
+        "venus",
+        "earth",
+        "mars",
+        "jupiter",
+        "saturn",
+        "uranus",
+        "neptune"
+      ],
+      "module": "general"
+    },
+    {
+      "id": "q006",
+      "prompt": "Name a type of blood cell.",
+      "answers": [
+        "red blood cell",
+        "rbc",
+        "erythrocyte",
+        "white blood cell",
+        "wbc",
+        "leukocyte",
+        "platelet",
+        "thrombocyte",
+        "neutrophil",
+        "lymphocyte",
+        "monocyte",
+        "eosinophil",
+        "basophil"
+      ],
+      "module": "physiology"
+    },
+    {
+      "id": "q007",
+      "prompt": "Name a bone in the human arm or hand.",
+      "answers": [
+        "humerus",
+        "radius",
+        "ulna",
+        "carpals",
+        "metacarpals",
+        "phalanges",
+        "scaphoid",
+        "lunate",
+        "clavicle",
+        "scapula"
+      ],
+      "module": "anatomy"
+    },
+    {
+      "id": "q008",
+      "prompt": "Name a neurotransmitter.",
+      "answers": [
+        "acetylcholine",
+        "dopamine",
+        "serotonin",
+        "norepinephrine",
+        "noradrenaline",
+        "epinephrine",
+        "adrenaline",
+        "gaba",
+        "glutamate",
+        "glycine",
+        "histamine"
+      ],
+      "module": "neuroscience"
+    },
+    {
+      "id": "q009",
+      "prompt": "Name a programming language.",
+      "answers": [
+        "python",
+        "javascript",
+        "typescript",
+        "java",
+        "c",
+        "c++",
+        "c#",
+        "go",
+        "rust",
+        "ruby",
+        "swift",
+        "kotlin",
+        "php",
+        "sql"
+      ],
+      "module": "general"
+    },
+    {
+      "id": "q010",
+      "prompt": "Name an organ in the digestive system.",
+      "answers": [
+        "mouth",
+        "esophagus",
+        "stomach",
+        "small intestine",
+        "large intestine",
+        "colon",
+        "liver",
+        "pancreas",
+        "gallbladder",
+        "rectum",
+        "anus",
+        "duodenum",
+        "jejunum",
+        "ileum"
+      ],
+      "module": "anatomy"
+    },
+    {
+      "id": "q011",
+      "prompt": "Name a vitamin.",
+      "answers": [
+        "vitamin a",
+        "vitamin b1",
+        "thiamine",
+        "vitamin b2",
+        "riboflavin",
+        "vitamin b3",
+        "niacin",
+        "vitamin b6",
+        "vitamin b12",
+        "cobalamin",
+        "vitamin c",
+        "ascorbic acid",
+        "vitamin d",
+        "vitamin e",
+        "vitamin k",
+        "folate",
+        "folic acid",
+        "biotin"
+      ],
+      "module": "nutrition"
+    },
+    {
+      "id": "q012",
+      "prompt": "Name a primary color of light (RGB).",
+      "answers": ["red", "green", "blue"],
+      "module": "physics"
+    },
+    {
+      "id": "q013",
+      "prompt": "Name a continent.",
+      "answers": [
+        "africa",
+        "antarctica",
+        "asia",
+        "europe",
+        "north america",
+        "south america",
+        "australia",
+        "oceania"
+      ],
+      "module": "general"
+    },
+    {
+      "id": "q014",
+      "prompt": "Name a chamber of the heart.",
+      "answers": [
+        "right atrium",
+        "left atrium",
+        "right ventricle",
+        "left ventricle",
+        "atrium",
+        "ventricle"
+      ],
+      "module": "physiology"
+    },
+    {
+      "id": "q015",
+      "prompt": "Name a type of macromolecule.",
+      "answers": [
+        "carbohydrate",
+        "protein",
+        "lipid",
+        "nucleic acid",
+        "fat",
+        "dna",
+        "rna",
+        "polysaccharide"
+      ],
+      "module": "biochemistry"
+    }
+  ]
+}
