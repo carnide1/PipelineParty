@@ -18,10 +18,12 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
   const wasHostRef = useRef<boolean | null>(null);
 
   const isHost = uid === room.hostUid;
+  // Solo practice allowed (also coerces older rooms that still have minPlayers: 2).
+  const minPlayers = 1;
   const canStart =
     isHost &&
     room.status === "lobby" &&
-    room.players.length >= room.settings.minPlayers;
+    room.players.length >= minPlayers;
 
   // When the previous host leaves, promote the next player and tell them.
   useEffect(() => {
@@ -139,7 +141,7 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
         <h1 className="text-3xl font-semibold tracking-tight">Room {room.code}</h1>
         <p className="text-sm opacity-70">
           {room.players.length}/{room.settings.maxPlayers} players · need{" "}
-          {room.settings.minPlayers} to start
+          {minPlayers} to start
         </p>
         <p className="text-sm opacity-70">Pack: {packTitle}</p>
       </div>

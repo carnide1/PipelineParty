@@ -184,13 +184,35 @@ describe("gameEngine", () => {
     assert.equal(ada?.eliminated, true);
   });
 
+  it("allows a solo lobby to start and keep playing after correct answers", () => {
+    const started = startGame({
+      room: {
+        status: "lobby",
+        settings: { ...DEFAULT_SETTINGS, minPlayers: 1, answersPerQuestion: 3 },
+        players: [createLobbyPlayer({ uid: "a", name: "Ada", seat: 0 })],
+        game: null,
+      },
+      pack,
+      now: 1_000,
+      random: () => 0,
+    });
+    assert.equal(started.status, "playing");
+    const after = submitAnswer({
+      room: started,
+      pack,
+      uid: "a",
+      input: "Prophase",
+      now: 2_000,
+      random: () => 0,
+    });
+    assert.equal(after.accepted, true);
+    assert.equal(after.room.status, "playing");
+    assert.equal(after.room.game?.winnerUid, null);
+    assert.equal(after.room.game?.activeSeat, 0);
+  });
+
   it("grants a life after streakForLife correct answers", () => {
-    // Solo active seat forever: only Ada is living; Bea already eliminated.
-    // findWinner treats one living player as winner, so keep Bea alive with
-    // answersPerQuestion high and always Ada's turn by using a 1-seat table
-    // of two players where we only submit on seat 0 and never advance via
-    // success path that would require Bea answers — instead construct
-    // consecutive Ada turns on the same question using submit + manual seat.
+    // Keep Bea alive so turns can stay on Ada via manual seat resets.
     let room: EngineRoom = {
       status: "playing",
       settings: {

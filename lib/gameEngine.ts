@@ -164,8 +164,9 @@ function applyLifeGain(player: PlayerState, settings: RoomSettings): PlayerState
 
 function findWinner(players: PlayerState[]): string | null {
   const living = livingPlayers(players);
-  if (living.length === 1) return living[0].uid;
-  if (living.length === 0) return null;
+  // Solo practice: one living player is normal, not a win.
+  // Multiplayer: last person standing wins.
+  if (living.length === 1 && players.length > 1) return living[0].uid;
   return null;
 }
 

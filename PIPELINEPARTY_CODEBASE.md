@@ -1,7 +1,7 @@
 # PipelineParty — Codebase snapshot
 
 **Status:** Living summary of the **as-built** app  
-**Last updated:** 2026-12-14 (host handoff + end-round question review)  
+**Last updated:** 2026-12-14 (solo play allowed)  
 **Local path:** `C:\PipelineParty`  
 **GitHub:** `https://github.com/carnide1/PipelineParty.git`  
 **Firebase project:** `pipelineparty-31d3b`
@@ -49,6 +49,7 @@ Private multiplayer study party game. Players pick a display name (no email acco
 
 ## Game rules (as built)
 
+- **Solo allowed** (`minPlayers: 1`); last-player-standing win only applies with 2+ players in the room
 - Starting lives **3**, max **4**, streak **3** correct → +1 life (segmented bar in play UI)
 - Invalid/used answers reset streak but **keep the turn** (timer keeps running; no life lost); empty input is ignored; only timeout / correct answer advances
 - Turn timer **15s**; deadline stored on room; one scheduled timeout per deadline (active client +350ms, others +1.2s). Must not reschedule on the UI tick or the timeout never fires.

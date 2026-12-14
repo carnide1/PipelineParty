@@ -55,7 +55,7 @@ export const DEFAULT_SETTINGS: RoomSettings = {
   turnSeconds: 15,
   streakForLife: 3,
   maxLives: 4,
-  minPlayers: 2,
+  minPlayers: 1,
   maxPlayers: 8,
   answersPerQuestion: 3,
 };

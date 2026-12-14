@@ -267,15 +267,18 @@ export async function startRoomGame(args: {
       throw new Error("Only the host can start the game.");
     }
 
+    // Persist solo-friendly minPlayers so older rooms can start alone.
+    const settings = { ...room.settings, minPlayers: 1 };
     const pack = loadPack(room.packId);
     const started = engineStartGame({
-      room: toEngineRoom(room),
+      room: { ...toEngineRoom(room), settings },
       pack,
       now: Date.now(),
     });
 
     const next = withPlayerUids({
       ...room,
+      settings,
       status: started.status,
       players: started.players,
       game: started.game,
