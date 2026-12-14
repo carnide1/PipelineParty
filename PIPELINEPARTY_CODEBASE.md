@@ -1,7 +1,7 @@
 # PipelineParty — Codebase snapshot
 
 **Status:** Living summary of the **as-built** app  
-**Last updated:** 2026-12-14 (live typing draft)  
+**Last updated:** 2026-12-14 (wrong answer keeps turn; live draft via updateDoc)  
 **Local path:** `C:\PipelineParty`  
 **GitHub:** `https://github.com/carnide1/PipelineParty.git`  
 **Firebase project:** `pipelineparty-31d3b`
@@ -50,14 +50,14 @@ Private multiplayer study party game. Players pick a display name (no email acco
 ## Game rules (as built)
 
 - Starting lives **3**, max **4**, streak **3** correct → +1 life (segmented bar in play UI)
-- Invalid/used answers reset streak and **pass the turn** (no life lost); empty input is ignored
+- Invalid/used answers reset streak but **keep the turn** (timer keeps running; no life lost); empty input is ignored; only timeout / correct answer advances
 - Turn timer **15s**; deadline stored on room; one scheduled timeout per deadline (active client +350ms, others +1.2s). Must not reschedule on the UI tick or the timeout never fires.
 - Answers normalized (case/punct/space); must match pack aliases; no reuse on current question
 - New question after **3** accepted answers on the current prompt
 - Clockwise seats; random first active seat on start
 - End screen shows standings; host rematch returns to same room code lobby
 - Leaving during `playing` ends the match for everyone (`endReason` notes who left; sole remaining living player wins if applicable)
-- Active player’s draft is mirrored to `game.draftAnswer` (debounced ~120ms) so others see typing live
+- Active player’s draft is mirrored to `game.draftAnswer` (debounced ~80ms, field patch) so others see typing live
 
 ## Content
 

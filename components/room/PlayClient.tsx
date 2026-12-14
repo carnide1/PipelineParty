@@ -94,13 +94,14 @@ export function PlayClient({
     if (draftTimer.current) window.clearTimeout(draftTimer.current);
     draftTimer.current = window.setTimeout(() => {
       if (value === lastPublishedDraft.current) return;
-      lastPublishedDraft.current = value;
-      void updateRoomDraft({ code: room.code, uid, draft: value }).catch(
-        (err) => {
+      void updateRoomDraft({ code: room.code, uid, draft: value })
+        .then(() => {
+          lastPublishedDraft.current = value;
+        })
+        .catch((err) => {
           console.warn("[PipelineParty] updateRoomDraft failed", err);
-        },
-      );
-    }, 120);
+        });
+    }, 80);
   }
 
   // Schedule exactly once per turn deadline. Do NOT depend on `now` — the
@@ -151,14 +152,19 @@ export function PlayClient({
 
       const friendly =
         result.reason === "invalid"
-          ? "Not on the list — turn passed."
+          ? "Not on the list — keep trying."
           : result.reason === "used"
-            ? "Already used — turn passed."
+            ? "Already used — try another."
             : result.reason === "empty"
               ? "Type an answer first."
               : "Could not submit.";
       toast.error(friendly);
-      if (result.reason !== "empty") setAnswer("");
+      // Keep the typed text so they can edit and resubmit on the same turn.
+      // Engine cleared draftAnswer — republish so spectators still see it.
+      if (result.reason === "invalid" || result.reason === "used") {
+        lastPublishedDraft.current = "";
+        publishDraft(answer);
+      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not submit.");
     } finally {
@@ -243,6 +249,14 @@ export function PlayClient({
                       need={room.settings.streakForLife}
                     />
                   </div>
+                ) : null}
+                {isActive && !isMyTurn ? (
+                  <p className="mt-2 truncate font-mono text-xs">
+                    <span className="opacity-50">Typing: </span>
+                    {(game.draftAnswer ?? "").length > 0
+                      ? game.draftAnswer
+                      : "…"}
+                  </p>
                 ) : null}
               </li>
             );

@@ -4,6 +4,7 @@ import {
   onSnapshot,
   runTransaction,
   setDoc,
+  updateDoc,
   type Unsubscribe,
 } from "firebase/firestore";
 import {
@@ -319,25 +320,21 @@ export async function updateRoomDraft(args: {
   const ref = roomRef(code);
   const draft = args.draft.slice(0, 120);
 
-  await runTransaction(getFirebaseDb(), async (tx) => {
-    const snap = await tx.get(ref);
-    if (!snap.exists()) return;
+  // Patch only the draft field (no full-doc transaction) so keystrokes
+  // don't fight timeout/submit writers and fail silently.
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
 
-    const room = snap.data() as RoomDoc;
-    if (room.status !== "playing" || !room.game) return;
+  const room = snap.data() as RoomDoc;
+  if (room.status !== "playing" || !room.game) return;
 
-    const active = room.players.find((p) => p.seat === room.game!.activeSeat);
-    if (!active || active.uid !== args.uid) return;
-    if ((room.game.draftAnswer ?? "") === draft) return;
+  const active = room.players.find((p) => p.seat === room.game!.activeSeat);
+  if (!active || active.uid !== args.uid) return;
+  if ((room.game.draftAnswer ?? "") === draft) return;
 
-    tx.set(ref, {
-      ...room,
-      game: {
-        ...room.game,
-        draftAnswer: draft,
-      },
-      updatedAt: Date.now(),
-    });
+  await updateDoc(ref, {
+    "game.draftAnswer": draft,
+    updatedAt: Date.now(),
   });
 }
 

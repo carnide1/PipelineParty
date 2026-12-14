@@ -245,7 +245,8 @@ export function submitAnswer(args: {
     usedNormalized: game.usedAnswers,
   });
   if (!result.ok) {
-    // Empty input: no penalty. Used/invalid: break streak and end the turn.
+    // Empty: no penalty. Used/invalid: break streak but keep the turn + timer
+    // so the player can keep trying until they get it right or time out.
     if (result.reason === "empty") {
       return { room, accepted: false, gainedLife: false, reason: "empty" };
     }
@@ -253,39 +254,16 @@ export function submitAnswer(args: {
     const players = room.players.map((p) =>
       p.uid === uid ? { ...p, streak: 0 } : p,
     );
-    let nextGame: GameState = {
-      ...game,
-      turnsThisQuestion: game.turnsThisQuestion + 1,
-    };
-
-    if (shouldDrawNewQuestion(nextGame, room.settings)) {
-      const asked = nextGame.askedQuestionIds.includes(nextGame.questionId)
-        ? nextGame.askedQuestionIds
-        : [...nextGame.askedQuestionIds, nextGame.questionId];
-      nextGame = dealQuestion({
-        pack,
-        askedQuestionIds: asked,
-        activeSeat: advanceClockwise(players, game.activeSeat),
-        roundIndex: nextGame.roundIndex + 1,
-        now,
-        turnSeconds: room.settings.turnSeconds,
-        random: args.random,
-      });
-    } else {
-      nextGame = withNewTurnClock(
-        nextGame,
-        advanceClockwise(players, game.activeSeat),
-        now,
-        room.settings.turnSeconds,
-      );
-    }
 
     return {
       room: {
         ...room,
         status: "playing",
         players,
-        game: nextGame,
+        game: {
+          ...game,
+          draftAnswer: "",
+        },
       },
       accepted: false,
       gainedLife: false,
