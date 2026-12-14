@@ -348,34 +348,28 @@ export async function timeoutRoomTurn(args: {
       return room;
     }
 
+    // Small skew allowance so clients don't miss the deadline by a few ms.
     const now = Date.now();
-    const expectedSeat = room.game.activeSeat;
     const expectedDeadline = room.game.turnDeadlineAt;
-    if (now < expectedDeadline) {
+    if (now + 50 < expectedDeadline) {
       return room;
     }
 
     const pack = loadPack(room.packId);
-    try {
-      const updated = engineTimeoutTurn({
-        room: toEngineRoom(room),
-        pack,
-        now,
-      });
-      const next = withPlayerUids({
-        ...room,
-        status: updated.status,
-        players: updated.players,
-        game: updated.game,
-        updatedAt: now,
-      });
-      tx.set(ref, next);
-      return next;
-    } catch {
-      // Another client already advanced the turn.
-      // expectedSeat/expectedDeadline kept for clearer race debugging if needed.
-      void expectedSeat;
-      return room;
-    }
+    const updated = engineTimeoutTurn({
+      room: toEngineRoom(room),
+      pack,
+      // Force the engine past the deadline if we're within the skew window.
+      now: Math.max(now, expectedDeadline),
+    });
+    const next = withPlayerUids({
+      ...room,
+      status: updated.status,
+      players: updated.players,
+      game: updated.game,
+      updatedAt: now,
+    });
+    tx.set(ref, next);
+    return next;
   });
 }

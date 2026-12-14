@@ -74,20 +74,33 @@ export function PlayClient({
     };
   }, []);
 
+  // Schedule exactly once per turn deadline. Do NOT depend on `now` — the
+  // 250ms tick was clearing this timeout before it could fire.
   useEffect(() => {
     if (!game || room.status !== "playing") return;
-    if (Date.now() < game.turnDeadlineAt) return;
 
-    // Active player fires sooner; others back up after +1s.
-    const delay = isMyTurn ? 400 : 1400;
+    const graceMs = isMyTurn ? 350 : 1200;
+    const delayMs = Math.max(0, game.turnDeadlineAt - Date.now()) + graceMs;
+    let cancelled = false;
+
     const handle = window.setTimeout(() => {
-      void timeoutRoomTurn({ code: room.code }).catch(() => {
-        // Ignore races / permission noise; snapshot will catch up.
+      if (cancelled) return;
+      void timeoutRoomTurn({ code: room.code }).catch((err) => {
+        console.warn("[PipelineParty] timeoutRoomTurn failed", err);
       });
-    }, delay);
+    }, delayMs);
 
-    return () => window.clearTimeout(handle);
-  }, [game, game?.turnDeadlineAt, room.code, room.status, now, isMyTurn]);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(handle);
+    };
+  }, [
+    game?.turnDeadlineAt,
+    game?.activeSeat,
+    room.code,
+    room.status,
+    isMyTurn,
+  ]);
 
   async function onSubmit(event: FormEvent) {
     event.preventDefault();
