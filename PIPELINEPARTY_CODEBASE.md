@@ -1,7 +1,7 @@
 # PipelineParty — Codebase snapshot
 
 **Status:** Living summary of the **as-built** app  
-**Last updated:** 2026-12-14 (wrong answer keeps turn; live draft via updateDoc)  
+**Last updated:** 2026-12-14 (host handoff + end-round question review)  
 **Local path:** `C:\PipelineParty`  
 **GitHub:** `https://github.com/carnide1/PipelineParty.git`  
 **Firebase project:** `pipelineparty-31d3b`
@@ -55,9 +55,11 @@ Private multiplayer study party game. Players pick a display name (no email acco
 - Answers normalized (case/punct/space); must match pack aliases; no reuse on current question
 - New question after **3** accepted answers on the current prompt
 - Clockwise seats; random first active seat on start
-- End screen shows standings; host rematch returns to same room code lobby
+- End screen shows standings + expandable round review (prompts, answers got, full pack aliases); host rematch returns to same room code lobby
+- If the host leaves lobby/ended/playing, `hostUid` passes to the lowest remaining seat so others can start or rematch
 - Leaving during `playing` ends the match for everyone (`endReason` notes who left; sole remaining living player wins if applicable)
 - Active player’s draft is mirrored to `game.draftAnswer` (debounced ~80ms, field patch) so others see typing live
+- `game.questionHistory` archives each prompt’s accepted answers for the end-screen review
 
 ## Content
 

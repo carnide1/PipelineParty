@@ -8,7 +8,9 @@ import {
   type Unsubscribe,
 } from "firebase/firestore";
 import {
+  archiveCurrentQuestion,
   createLobbyPlayer,
+  pickSuccessorHost,
   resetToLobby,
   startGame as engineStartGame,
   submitAnswer as engineSubmitAnswer,
@@ -179,26 +181,31 @@ export async function leaveRoom(args: {
       return;
     }
 
-    let hostUid = room.hostUid;
-    if (hostUid === args.uid) {
-      hostUid = players[0].uid;
-    }
+    // Lobby / ended / playing: if the host leaves, hand off so others can
+    // start, rematch, or keep the room alive.
+    const hostUid =
+      room.hostUid === args.uid ? pickSuccessorHost(players) : room.hostUid;
 
     // Leaving mid-match ends the game for everyone still in the room.
     if (room.status === "playing") {
       const living = players.filter((p) => !p.eliminated);
       const winnerUid = living.length === 1 ? living[0].uid : null;
+      const game = room.game
+        ? {
+            ...room.game,
+            winnerUid,
+            questionHistory: archiveCurrentQuestion({
+              ...room.game,
+              questionHistory: room.game.questionHistory ?? [],
+            }),
+          }
+        : null;
       const next = withPlayerUids({
         ...room,
         hostUid,
         status: "ended",
         players,
-        game: room.game
-          ? {
-              ...room.game,
-              winnerUid,
-            }
-          : null,
+        game,
         endReason: `${leaversName} left the room`,
         updatedAt: Date.now(),
       });

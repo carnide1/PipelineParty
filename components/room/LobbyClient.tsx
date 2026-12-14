@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { EndClient } from "@/components/room/EndClient";
@@ -15,12 +15,30 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
   const { uid } = useAuth();
   const router = useRouter();
   const [busy, setBusy] = useState<"start" | "rematch" | "leave" | null>(null);
+  const wasHostRef = useRef<boolean | null>(null);
 
   const isHost = uid === room.hostUid;
   const canStart =
     isHost &&
     room.status === "lobby" &&
     room.players.length >= room.settings.minPlayers;
+
+  // When the previous host leaves, promote the next player and tell them.
+  useEffect(() => {
+    if (!uid) return;
+    if (wasHostRef.current === null) {
+      wasHostRef.current = isHost;
+      return;
+    }
+    if (isHost && !wasHostRef.current) {
+      toast.success(
+        room.status === "ended"
+          ? "You're the host now — you can send everyone back to the lobby."
+          : "You're the host now — you can start when ready.",
+      );
+    }
+    wasHostRef.current = isHost;
+  }, [isHost, room.status, uid]);
 
   const sortedPlayers = useMemo(
     () => [...room.players].sort((a, b) => a.seat - b.seat),
@@ -151,15 +169,23 @@ export function LobbyClient({ room }: { room: RoomDoc }) {
 
       <div className="flex flex-wrap gap-3">
         {isHost ? (
-          <Button
-            type="button"
-            onClick={onStart}
-            disabled={!canStart || busy !== null}
-          >
-            {busy === "start" ? "Starting…" : "Start game"}
-          </Button>
+          <div className="flex flex-col gap-2">
+            <p className="text-sm text-[var(--pp-accent)]">You are the host.</p>
+            <Button
+              type="button"
+              onClick={onStart}
+              disabled={!canStart || busy !== null}
+            >
+              {busy === "start" ? "Starting…" : "Start game"}
+            </Button>
+          </div>
         ) : (
-          <p className="text-sm opacity-70">Waiting for the host to start…</p>
+          <p className="text-sm opacity-70">
+            Waiting for{" "}
+            {sortedPlayers.find((p) => p.uid === room.hostUid)?.name ??
+              "the host"}{" "}
+            to start…
+          </p>
         )}
         <Button
           type="button"

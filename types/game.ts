@@ -21,6 +21,14 @@ export type PlayerState = {
   eliminated: boolean;
 };
 
+/** One prompt from the match, kept for the end-of-round review. */
+export type QuestionRoundRecord = {
+  questionId: string;
+  questionText: string;
+  /** Normalized answers players got right on this prompt. */
+  usedAnswers: string[];
+};
+
 export type GameState = {
   questionId: string;
   questionText: string;
@@ -38,6 +46,8 @@ export type GameState = {
   askedQuestionIds: string[];
   /** Live draft text the active player is typing (visible to the room). */
   draftAnswer: string;
+  /** Completed prompts (plus current when the match ends) for review. */
+  questionHistory: QuestionRoundRecord[];
 };
 
 export const DEFAULT_SETTINGS: RoomSettings = {

@@ -3,9 +3,40 @@ import {
   DEFAULT_SETTINGS,
   type GameState,
   type PlayerState,
+  type QuestionRoundRecord,
   type RoomSettings,
 } from "@/types/game";
 import { validateAnswer } from "@/lib/validateAnswer";
+
+/** Prefer the lowest seat among remaining players when the host leaves. */
+export function pickSuccessorHost(players: PlayerState[]): string {
+  if (players.length === 0) {
+    throw new Error("No players left to become host");
+  }
+  const sorted = [...players].sort((a, b) => a.seat - b.seat);
+  return sorted[0].uid;
+}
+
+/** Snapshot the current prompt into history (for end-screen review). */
+export function archiveCurrentQuestion(
+  game: GameState,
+): QuestionRoundRecord[] {
+  const entry: QuestionRoundRecord = {
+    questionId: game.questionId,
+    questionText: game.questionText,
+    usedAnswers: [...game.usedAnswers],
+  };
+  const last = game.questionHistory[game.questionHistory.length - 1];
+  if (
+    last &&
+    last.questionId === entry.questionId &&
+    last.questionText === entry.questionText
+  ) {
+    // Replace the trailing entry (e.g. finalizing an already-archived prompt).
+    return [...game.questionHistory.slice(0, -1), entry];
+  }
+  return [...(game.questionHistory ?? []), entry];
+}
 
 export type EngineRoom = {
   status: "lobby" | "playing" | "ended";
@@ -71,6 +102,7 @@ function dealQuestion(args: {
   roundIndex: number;
   now: number;
   turnSeconds: number;
+  questionHistory?: QuestionRoundRecord[];
   random?: () => number;
 }): GameState {
   const question = pickNextQuestion(
@@ -92,6 +124,7 @@ function dealQuestion(args: {
     winnerUid: null,
     askedQuestionIds: args.askedQuestionIds,
     draftAnswer: "",
+    questionHistory: args.questionHistory ?? [],
   };
 }
 
@@ -292,7 +325,11 @@ export function submitAnswer(args: {
         ...room,
         status: "ended",
         players,
-        game: { ...nextGame, winnerUid },
+        game: {
+          ...nextGame,
+          winnerUid,
+          questionHistory: archiveCurrentQuestion(nextGame),
+        },
       },
       accepted: true,
       gainedLife,
@@ -303,6 +340,7 @@ export function submitAnswer(args: {
     const asked = nextGame.askedQuestionIds.includes(nextGame.questionId)
       ? nextGame.askedQuestionIds
       : [...nextGame.askedQuestionIds, nextGame.questionId];
+    const history = archiveCurrentQuestion(nextGame);
     const activeSeat = advanceClockwise(players, game.activeSeat);
     nextGame = dealQuestion({
       pack,
@@ -311,6 +349,7 @@ export function submitAnswer(args: {
       roundIndex: nextGame.roundIndex + 1,
       now,
       turnSeconds: room.settings.turnSeconds,
+      questionHistory: history,
       random: args.random,
     });
   } else {
@@ -380,7 +419,11 @@ export function timeoutTurn(args: {
       ...room,
       status: "ended",
       players,
-      game: { ...nextGame, winnerUid },
+      game: {
+        ...nextGame,
+        winnerUid,
+        questionHistory: archiveCurrentQuestion(nextGame),
+      },
     };
   }
 
@@ -389,7 +432,11 @@ export function timeoutTurn(args: {
       ...room,
       status: "ended",
       players,
-      game: { ...nextGame, winnerUid: null },
+      game: {
+        ...nextGame,
+        winnerUid: null,
+        questionHistory: archiveCurrentQuestion(nextGame),
+      },
     };
   }
 
@@ -397,6 +444,7 @@ export function timeoutTurn(args: {
     const asked = nextGame.askedQuestionIds.includes(nextGame.questionId)
       ? nextGame.askedQuestionIds
       : [...nextGame.askedQuestionIds, nextGame.questionId];
+    const history = archiveCurrentQuestion(nextGame);
     const activeSeat = advanceClockwise(players, game.activeSeat);
     nextGame = dealQuestion({
       pack,
@@ -405,6 +453,7 @@ export function timeoutTurn(args: {
       roundIndex: nextGame.roundIndex + 1,
       now,
       turnSeconds: room.settings.turnSeconds,
+      questionHistory: history,
       random: args.random,
     });
   } else {

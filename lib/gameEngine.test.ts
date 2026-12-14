@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   advanceClockwise,
   createLobbyPlayer,
+  pickSuccessorHost,
   resetToLobby,
   startGame,
   submitAnswer,
@@ -68,6 +69,14 @@ describe("gameEngine", () => {
     assert.equal(started.game?.turnDeadlineAt, 1_000 + 15_000);
   });
 
+  it("picks the lowest seat as successor host", () => {
+    const players = [
+      createLobbyPlayer({ uid: "b", name: "Bea", seat: 2 }),
+      createLobbyPlayer({ uid: "c", name: "Cara", seat: 1 }),
+    ];
+    assert.equal(pickSuccessorHost(players), "c");
+  });
+
   it("accepts a valid answer and advances the turn", () => {
     const started = startGame({
       room: lobbyRoom(),
@@ -87,6 +96,33 @@ describe("gameEngine", () => {
     assert.equal(after.room.game?.usedAnswers.includes("prophase"), true);
     assert.equal(after.room.game?.activeSeat, 1);
     assert.equal(after.room.players.find((p) => p.uid === "a")?.streak, 1);
+  });
+
+  it("archives prompts into questionHistory when rotating", () => {
+    const started = startGame({
+      room: {
+        ...lobbyRoom(),
+        settings: { ...DEFAULT_SETTINGS, answersPerQuestion: 1 },
+      },
+      pack,
+      now: 1_000,
+      random: () => 0,
+    });
+    const after = submitAnswer({
+      room: started,
+      pack,
+      uid: "a",
+      input: "Prophase",
+      now: 2_000,
+      random: () => 0,
+    });
+    assert.equal(after.accepted, true);
+    assert.equal(after.room.game?.questionId, "q2");
+    assert.equal(after.room.game?.questionHistory.length, 1);
+    assert.equal(after.room.game?.questionHistory[0]?.questionId, "q1");
+    assert.deepEqual(after.room.game?.questionHistory[0]?.usedAnswers, [
+      "prophase",
+    ]);
   });
 
   it("resets streak but keeps the turn on invalid answer", () => {
@@ -184,6 +220,7 @@ describe("gameEngine", () => {
         winnerUid: null,
         askedQuestionIds: [],
         draftAnswer: "",
+        questionHistory: [],
       },
     };
 
